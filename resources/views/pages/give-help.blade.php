@@ -141,6 +141,7 @@
                 'primerica.png' => 'Primerica',
                 'soulReaction.jpg' => 'Soul Reaction',
                 'Goled-Photo.png' => "Gale D'Souza Photographic Touch",
+                'toronto-met-uni.jpg' => "Toronto Metropolitan University",
             ] as $file => $sponsor)
                 <div class="sponsor-logo">
                     <img src="/images/sponsors/{{ $file }}" alt="{{ $sponsor }} logo" loading="lazy">

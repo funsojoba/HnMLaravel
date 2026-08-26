@@ -1,0 +1,16 @@
+# Save this file as  laravel/.htaccess  (note the leading dot).
+#
+# The application folder now sits inside the web root, so without this anyone
+# could download laravel/.env (your Stripe secret) or laravel/database/database.sqlite
+# (your whole database) just by guessing the URL. This denies all direct web
+# access to the folder. PHP includes from index.php still work normally --
+# this only blocks requests that come in over HTTP.
+
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

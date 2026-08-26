@@ -238,7 +238,7 @@ class PageController extends Controller
                 'tagline' => 'A support space for foster parents, kinship caregivers and families.',
                 'hero_image' => '/images/caregiver-circle-hero.jpg',
                 'images' => [],
-                'intro' => "The Hearts & Mind Caregiver Circle is a safe, welcoming space designed for connection, reflection, and support. Caregiving comes with deep responsibility and constant transitions, which can feel overwhelming. This program ensures caregivers have a place to pause, share, and be supported.",
+                'intro' => "The Hearts and Mind Caregiver Circle is a safe, welcoming space designed for connection, reflection, and support. Caregiving comes with deep responsibility and constant transitions, which can feel overwhelming. This program ensures caregivers have a place to pause, share, and be supported.",
                 'sections' => [
                     ['heading' => 'What This Space Offers', 'list' => [
                         'Peer connection in small, closed groups',
@@ -255,7 +255,7 @@ class PageController extends Controller
                     ['heading' => 'Our Approach', 'text' => 'This is a peer-based support space grounded in trauma-informed care, cultural awareness, and real-life caregiving experience.'],
                 ],
                 'quotes' => [],
-                'cta' => ['label' => 'Join the Circle', 'route' => 'home', 'anchor' => '#get-in-touch'],
+                'cta' => ['label' => 'Join the Circle', 'url' => 'https://chat.whatsapp.com/BkwlITO8GAfEIIo9ir3ZxH?mode=gi_t'],
             ],
 
             'hearts-brunch-series' => [

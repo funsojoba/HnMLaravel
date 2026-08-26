@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             ['email' => env('ADMIN_EMAIL', 'admin@heartsandmind.org')],
             [
                 'name' => env('ADMIN_NAME', 'Admin'),
+                'fullname' => env('ADMIN_NAME', 'Admin'),
                 'password' => Hash::make(env('ADMIN_PASSWORD', 'change-me-now')),
             ]
         );

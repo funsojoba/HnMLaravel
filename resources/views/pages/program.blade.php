@@ -75,8 +75,12 @@
         <div class="cta-band reveal">
             <h2>{{ $program['tagline'] }}</h2>
             <p>We're here for you — reach out and our team will follow up as soon as possible.</p>
-            <a href="{{ route($program['cta']['route']) }}{{ $program['cta']['anchor'] ?? '' }}" class="btn btn-gold">{{ $program['cta']['label'] }}</a>
-            <a href="{{ route('home') }}#get-in-touch" class="btn btn-light" style="margin-left:.6rem;">Contact Us</a>
+            @if (isset($program['cta']['url']))
+                <a href="{{ $program['cta']['url'] }}" target="_blank" rel="noopener" class="btn btn-gold">{{ $program['cta']['label'] }}</a>
+            @else
+                <a href="{{ route($program['cta']['route']) }}{{ $program['cta']['anchor'] ?? '' }}" class="btn btn-gold">{{ $program['cta']['label'] }}</a>
+            @endif
+            <a href="{{ route('home') }}#get-in-touch-contact" class="btn btn-light" style="margin-left:.6rem;">Contact Us</a>
         </div>
     </div>
 </section>

@@ -47,7 +47,7 @@
         <p class="section-lead reveal" style="margin-inline:auto;margin-bottom:1.6rem;">
             Together, we can expand caregiver support to even more families and communities.
         </p>
-        <a href="{{ route('home') }}#get-in-touch" class="btn btn-purple">Start a Conversation</a>
+        <a href="{{ route('home') }}#get-in-touch-contact" class="btn btn-purple">Start a Conversation</a>
     </div>
 </section>
 

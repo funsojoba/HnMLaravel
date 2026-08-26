@@ -33,7 +33,7 @@
             </p>
             <a href="{{ route('about') }}" class="btn btn-purple">Learn More</a>
         </div>
-        <div class="visual reveal">
+        <div class="visual reveal has-slider">
             <div class="slider">
                 <img src="/images/whoWeAre/who-we-are-1.jpeg" alt="Hearts and Mind community members together">
                 <img src="/images/whoWeAre/who-we-are-2.jpeg" alt="Hearts and Mind community members together">
@@ -173,7 +173,7 @@
 </section>
 
 {{-- ============ EVENTS CALENDAR ============ --}}
-<section class="section section-alt">
+{{-- <section class="section section-alt">
     <div class="container">
         <div class="center" style="margin-bottom:2.6rem;max-width:700px;margin-inline:auto;">
             <span class="eyebrow">Mark Your Calendar</span>
@@ -185,7 +185,7 @@
             <a href="{{ route('events') }}" class="btn btn-purple">View All Events</a>
         </div>
     </div>
-</section>
+</section> --}}
 
 {{-- ============ GET INVOLVED ============ --}}
 <section class="section" id="get-involved">
@@ -336,5 +336,13 @@ document.querySelectorAll('.form-tabs button').forEach(btn => {
         document.getElementById('contactForm').style.display = btn.dataset.tab === 'contactForm' ? '' : 'none';
     });
 });
+
+// "Contact Us" links across the site point at #get-in-touch-contact so this
+// section opens directly on the Contact Form tab instead of the default
+// Support Request Form.
+if (window.location.hash === '#get-in-touch-contact') {
+    document.querySelector('.form-tabs button[data-tab="contactForm"]').click();
+    document.getElementById('get-in-touch').scrollIntoView();
+}
 </script>
 @endpush

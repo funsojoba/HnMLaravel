@@ -130,7 +130,7 @@
             <h2>Ready to Make a Difference?</h2>
             <p>Whether you can volunteer once a month or every week, your time and talents can make a lasting difference. Together, we can ensure every caregiver feels supported, every child is welcomed with dignity, and every family has a community they can count on.</p>
             <a href="#apply" class="btn btn-light" style="margin-right:.6rem;">Apply to Volunteer</a>
-            <a href="{{ route('home') }}#get-in-touch" class="btn btn-gold">Contact Us</a>
+            <a href="{{ route('home') }}#get-in-touch-contact" class="btn btn-gold">Contact Us</a>
         </div>
     </div>
 </section>

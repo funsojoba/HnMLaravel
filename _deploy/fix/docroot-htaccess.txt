@@ -1,0 +1,45 @@
+# Save this file as  .htaccess  in your document root (beside index.php),
+# replacing the one that's there now.
+
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Send Requests To Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# --- Added for this cPanel layout -------------------------------------------
+# The rewrite above only fires for paths that DON'T exist on disk, so any real
+# file under laravel/ would otherwise be served straight to the browser.
+
+# Never serve dotfiles (.env, .gitignore, ...)
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Never serve anything inside the application folder
+RedirectMatch 404 ^/laravel(/|$)
+
+# Never serve a SQLite database, wherever it ends up
+RedirectMatch 404 \.sqlite(-wal|-shm|\.backup.*)?$

@@ -4,7 +4,13 @@
 
 @section('content')
 
-<section class="page-hero" style="background: var(--grad-hero), url('/images/about-hero.png') center/cover no-repeat;">
+<section class="page-hero has-slider">
+    <div class="slider slider--fast">
+        <img src="/images/Impact/1.jpg" alt="Hearts and Mind community impact">
+        <img src="/images/Impact/2.jpg" alt="Hearts and Mind community impact">
+        <img src="/images/Impact/3.jpg" alt="Hearts and Mind community impact">
+        <img src="/images/Impact/4.jpg" alt="Hearts and Mind community impact">
+    </div>
     <div class="container">
         <span class="eyebrow" style="color:var(--gold-500);">Our Impact</span>
         <h1>Measuring Impact Through People, Partnerships, and Purpose.</h1>

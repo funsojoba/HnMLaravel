@@ -25,16 +25,21 @@
             <button type="button" data-tab="allEvents">All Events</button>
         </div>
 
-        <div id="upcomingEvents" class="events-grid">
-            @forelse ($upcomingEvents as $event)
-                @include('partials.event-card', ['event' => $event])
-            @empty
-                <div class="center" style="padding:3rem 0;grid-column:1/-1;">
-                    <div style="font-size:3rem;">📅</div>
-                    <h3 style="margin:.8rem 0;">No upcoming events just yet</h3>
-                    <p class="section-lead" style="margin-inline:auto;">Check back soon — new brunches, workshops and community gatherings are added regularly.</p>
-                </div>
-            @endforelse
+        <div id="upcomingEvents" class="events-with-calendar">
+            <div class="events-grid">
+                @forelse ($upcomingEvents as $event)
+                    @include('partials.event-card', ['event' => $event])
+                @empty
+                    <div class="center" style="padding:3rem 0;grid-column:1/-1;">
+                        <div style="font-size:3rem;">📅</div>
+                        <h3 style="margin:.8rem 0;">No upcoming events just yet</h3>
+                        <p class="section-lead" style="margin-inline:auto;">Check back soon — new brunches, workshops and community gatherings are added regularly.</p>
+                    </div>
+                @endforelse
+            </div>
+            <div class="calendar-col">
+                @include('partials.calendar')
+            </div>
         </div>
 
         <div id="allEvents" class="events-grid" style="display:none;">

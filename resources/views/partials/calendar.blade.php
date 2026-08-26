@@ -9,13 +9,13 @@
         </div>
         <div class="cal-grid" id="calGrid"></div>
     </div>
-    <div class="event-detail reveal" id="eventDetail">
+    {{-- <div class="event-detail reveal" id="eventDetail">
         <div class="placeholder">
             <div class="big">📅</div>
             <strong>Select a Date</strong>
             <p>Click on a highlighted date in the calendar to view event details.</p>
         </div>
-    </div>
+    </div> --}}
 </div>
 
 @push('scripts')

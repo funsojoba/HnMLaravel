@@ -4,7 +4,13 @@
 
 @section('content')
 
-<section class="page-hero" style="background: var(--grad-hero), url('/images/about-hero.png') center/cover no-repeat;">
+<section class="page-hero has-slider">
+    <div class="slider slider--fast">
+        <img src="/images/AboutUs/1.jpg" alt="Hearts and Mind community">
+        <img src="/images/AboutUs/2.jpg" alt="Hearts and Mind community">
+        <img src="/images/AboutUs/3.jpg" alt="Hearts and Mind community">
+        <img src="/images/AboutUs/4.jpg" alt="Hearts and Mind community">
+    </div>
     <div class="container">
         <span class="eyebrow" style="color:var(--gold-500);">Meet the Team</span>
         <h1>Leadership &amp; Management</h1>

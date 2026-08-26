@@ -4,7 +4,7 @@
 
 @section('content')
 
-<section class="page-hero" style="background: var(--grad-hero), url('/images/about-hero.png') center/cover no-repeat;">
+<section class="page-hero" style="background: var(--grad-hero), url('/images/give-help-hero.jpg') center/cover no-repeat;">
     <div class="container">
         <span class="eyebrow" style="color:var(--gold-500);">What We Do</span>
         <h1>Our Programs</h1>
