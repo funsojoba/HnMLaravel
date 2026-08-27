@@ -81,6 +81,9 @@
                 <a href="{{ route($program['cta']['route']) }}{{ $program['cta']['anchor'] ?? '' }}" class="btn btn-gold">{{ $program['cta']['label'] }}</a>
             @endif
             <a href="{{ route('home') }}#get-in-touch-contact" class="btn btn-light" style="margin-left:.6rem;">Contact Us</a>
+            @if (isset($program['extra_cta']))
+                <a href="{{ $program['extra_cta']['url'] }}" target="_blank" rel="noopener" class="btn btn-light" style="margin-left:.6rem;">{{ $program['extra_cta']['label'] }}</a>
+            @endif
         </div>
     </div>
 </section>

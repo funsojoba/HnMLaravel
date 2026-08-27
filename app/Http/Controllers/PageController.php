@@ -191,6 +191,7 @@ class PageController extends Controller
                 ],
                 'quotes' => [],
                 'cta' => ['label' => 'Request Support', 'route' => 'home', 'anchor' => '#get-in-touch'],
+                'extra_cta' => ['label' => 'Complete A Request Form Here', 'url' => 'https://docs.google.com/forms/d/e/1FAIpQLSf_YqxGrDciD6aCrU04WRb9ihSdU8vufNnGQME4jTG--CXFyg/viewform'],
             ],
 
             'reflect-renew-workshops' => [
