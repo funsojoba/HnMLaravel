@@ -42,7 +42,7 @@
                 <div class="label">Volunteers and student placement participants supporting our programs, events, and practical relief initiatives.</div>
             </div>
             <div class="stat reveal">
-                <div class="num">6,000+</div>
+                <div class="num">8,000+</div>
                 <div class="label">Volunteer service hours contributed in support of caregivers, families, and community programs.</div>
             </div>
         </div>
@@ -81,14 +81,37 @@
 </section>
 
 <section class="section" id="stories">
-    <div class="container center" style="max-width:780px;">
-        <span class="eyebrow">Stories Behind the Numbers</span>
-        <h2 class="section-title">The human impact behind every number</h2>
-        <p class="section-lead reveal" style="margin-inline:auto;">
-            Caregiver stories, volunteer experiences, reflections, and partner testimonials show the human impact
-            behind every number. These stories help demonstrate how practical support, encouragement, and community
-            can make caregiving more sustainable.
-        </p>
+    <div class="container">
+        <div class="center" style="max-width:780px;margin-inline:auto;margin-bottom:2.8rem;">
+            <span class="eyebrow">Stories Behind the Numbers</span>
+            <h2 class="section-title">The human impact behind every number</h2>
+            <p class="section-lead reveal" style="margin-inline:auto;">
+                Caregiver stories, volunteer experiences, reflections, and partner testimonials show the human impact
+                behind every number. These stories help demonstrate how practical support, encouragement, and community
+                can make caregiving more sustainable.
+            </p>
+        </div>
+
+        @include('partials.testimonials', ['testimonials' => [
+            [
+                'quote' => 'I left feeling lighter, more grounded, and encouraged to keep choosing myself too.',
+                'name' => 'C. F.',
+                'role' => 'Kinship Caregiver',
+                'rating' => 5,
+            ],
+            [
+                'quote' => "They relieved my stress!!! I don't have enough words.",
+                'name' => 'Judith',
+                'role' => 'Foster Parent',
+                'rating' => 5,
+            ],
+            [
+                'quote' => "Hearts and Mind is God's gift to foster parents.",
+                'name' => 'June James',
+                'role' => 'Foster Parent',
+                'rating' => 5,
+            ],
+        ]])
     </div>
 </section>
 

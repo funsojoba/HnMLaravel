@@ -123,6 +123,35 @@
     </div>
 </section>
 
+{{-- ============ FROM OUR VOLUNTEERS & STUDENTS ============ --}}
+<section class="section section-alt">
+    <div class="container">
+        <div class="center" style="margin-bottom:2.6rem;">
+            <span class="eyebrow">In Their Words</span>
+            <h2 class="section-title">From Our Volunteers &amp; Students</h2>
+        </div>
+
+        @include('partials.testimonials', ['columns' => 2, 'testimonials' => [
+            [
+                'quote' => 'My placement at Hearts and Mind was a deeply meaningful experience. I was welcomed with kindness and respect, even from a distance, and I felt that my contributions truly mattered.',
+                'name' => 'Ornella Kabeyene',
+            ],
+            [
+                'quote' => 'Heart & Mind is a truly caring and supportive organization. They are professional, compassionate, and genuinely dedicated to making a positive difference in the lives of individuals and families they serve. It was a meaningful and rewarding experience.',
+                'name' => 'Tameko Barry',
+            ],
+            [
+                'quote' => 'Glad to be one of you guys. Thank you Abigail for teaching us how to become a real good CDSW.',
+                'name' => 'Sean Hamad',
+            ],
+            [
+                'quote' => 'As a volunteer in my heart I thank both Abigail and Chennell for their kind patience… Helpful to solve problems, not leaving you feel alone.',
+                'name' => 'Wahid Kodsy',
+            ],
+        ]])
+    </div>
+</section>
+
 {{-- ============ READY TO MAKE A DIFFERENCE ============ --}}
 <section class="section section-alt">
     <div class="container">

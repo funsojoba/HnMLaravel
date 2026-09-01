@@ -124,8 +124,8 @@
                 <div class="label">Volunteers and placement students supported our programs and relief packages.</div>
             </div>
             <div class="stat reveal">
-                <div class="num">6,000+</div>
-                <div class="label">People reached monthly on Instagram, building an organic community across social platforms.</div>
+                <div class="num">8,000+</div>
+                <div class="label">Volunteer service hours contributed in support of caregivers, families, and community programs.</div>
             </div>
         </div>
         <div class="center" style="margin-top:2.4rem;">
@@ -158,6 +158,19 @@
     </div>
 </section>
 
+{{-- ============ FEATURED TESTIMONIAL ============ --}}
+<section class="section">
+    <div class="container">
+        @include('partials.testimonials', ['columns' => 1, 'testimonials' => [
+            [
+                'quote' => 'Hearts and Mind is God\'s gift to foster parents.',
+                'name' => 'June James',
+                'role' => 'Foster Parent',
+            ],
+        ]])
+    </div>
+</section>
+
 {{-- ============ STORIES FROM OUR COMMUNITY ============ --}}
 <section class="section">
     <div class="container center" style="max-width:720px;margin-inline:auto;">
@@ -186,52 +199,6 @@
         </div>
     </div>
 </section> --}}
-
-{{-- ============ GET INVOLVED ============ --}}
-<section class="section" id="get-involved">
-    <div class="container">
-        <div class="center" style="margin-bottom:2.6rem;max-width:720px;margin-inline:auto;">
-            <span class="eyebrow">Join Us</span>
-            <h2 class="section-title">Get Involved</h2>
-            <p class="section-lead reveal" style="margin-inline:auto;">
-                Whether you volunteer your time, partner with us, sponsor an initiative, or make a donation, you
-                become part of a growing community committed to supporting caregivers and strengthening families.
-            </p>
-        </div>
-        <div class="grid grid-3">
-            <a href="{{ route('volunteer') }}" class="card reveal" style="display:block;">
-                <div class="icon">🙋</div>
-                <h3>Volunteer</h3>
-                <p>Share your time and skills to support caregivers and children.</p>
-            </a>
-            <a href="{{ route('give-help') }}#sponsorship" class="card reveal" style="display:block;">
-                <div class="icon">🤝</div>
-                <h3>Become a Partner</h3>
-                <p>Partner with us to expand programs and reach more families.</p>
-            </a>
-            <a href="{{ route('volunteer') }}#apply" class="card reveal" style="display:block;">
-                <div class="icon">🎓</div>
-                <h3>Student Placement</h3>
-                <p>Gain meaningful, hands-on placement experience with our team.</p>
-            </a>
-            <a href="{{ route('give-help') }}#sponsor-form" class="card reveal" style="display:block;">
-                <div class="icon">🎗️</div>
-                <h3>Sponsor</h3>
-                <p>Sponsor a program, workshop, or community event.</p>
-            </a>
-            <a href="{{ route('donate') }}" class="card reveal" style="display:block;">
-                <div class="icon">💜</div>
-                <h3>Donate</h3>
-                <p>Every gift creates real, practical support for caregivers.</p>
-            </a>
-            <a href="{{ route('give-help') }}#sponsorship" class="card reveal" style="display:block;">
-                <div class="icon">🏢</div>
-                <h3>Corporate Support</h3>
-                <p>Matching gifts, employee volunteering, and corporate partnerships.</p>
-            </a>
-        </div>
-    </div>
-</section>
 
 {{-- ============ GET IN TOUCH (support / contact forms) ============ --}}
 <section class="section section-alt" id="get-in-touch">
@@ -319,7 +286,7 @@
             <p>Every act of support creates a ripple effect that reaches children, families, and communities. Join us in ensuring that every caregiver feels seen, supported, and empowered.</p>
             <a href="#get-in-touch" class="btn btn-light" style="margin-right:.6rem;">Request Support</a>
             <a href="{{ route('donate') }}#circle-of-care" class="btn btn-light" style="margin-right:.6rem;">Join the Circle of Care</a>
-            <a href="#get-involved" class="btn btn-gold">Get Involved</a>
+            <a href="{{ route('give-help') }}" class="btn btn-gold">Get Involved</a>
         </div>
     </div>
 </section>

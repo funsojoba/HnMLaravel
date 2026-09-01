@@ -54,7 +54,17 @@
 </section>
 @endif
 
-@if (count($program['quotes']))
+@if (! empty($program['testimonials']))
+<section class="section">
+    <div class="container">
+        <div class="center" style="margin-bottom:2.6rem;">
+            <span class="eyebrow">Caregiver Voices</span>
+            <h2 class="section-title">Real stories from {{ $program['title'] }}</h2>
+        </div>
+        @include('partials.testimonials', ['testimonials' => $program['testimonials'], 'columns' => count($program['testimonials']) === 1 ? 1 : min(count($program['testimonials']), 3)])
+    </div>
+</section>
+@elseif (count($program['quotes']))
 <section class="section">
     <div class="container">
         <div class="center" style="margin-bottom:2rem;">

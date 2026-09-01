@@ -206,6 +206,26 @@ h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-s
 }
 .quote cite { display: block; margin-top: .8rem; font-style: normal; font-weight: 700; color: var(--purple-700); font-size: .9rem; }
 
+/* ---------- Testimonials (reusable across pages) ---------- */
+.testimonials-grid { display: grid; gap: 1.5rem; }
+.testimonials-grid.cols-1 { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; }
+.testimonials-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.testimonials-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.testimonials-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 780px) {
+  .testimonials-grid { grid-template-columns: 1fr !important; }
+}
+.testimonial {
+  background: #fff; border-radius: var(--radius); padding: 1.8rem;
+  box-shadow: var(--shadow-sm); border: 1px solid rgba(107,33,168,.06);
+  display: flex; flex-direction: column;
+}
+.testimonial .stars { color: var(--gold-500); font-size: 1.1rem; letter-spacing: .1em; margin-bottom: .9rem; }
+.testimonial-quote { font-style: italic; color: var(--ink); flex: 1; margin-bottom: 1.2rem; }
+.testimonial-author { display: flex; flex-direction: column; }
+.testimonial-author .name { font-weight: 800; color: var(--purple-800); font-size: .95rem; }
+.testimonial-author .role { color: var(--muted); font-size: .85rem; }
+
 /* ---------- Forms ---------- */
 .form-card { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow-md); padding: clamp(1.6rem, 4vw, 2.8rem); }
 .form-grid { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }

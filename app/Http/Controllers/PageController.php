@@ -8,7 +8,14 @@ class PageController extends Controller
 {
     public function home()
     {
-        return view('pages.home', ['programs' => self::programs()]);
+        // Featured on the homepage teaser only — Caregiver Circle and the Brunch
+        // Series are left off this shortlist but still have their own program
+        // pages and appear on the full /programs listing.
+        $featuredPrograms = collect(self::programs())
+            ->except(['caregiver-circle', 'hearts-brunch-series'])
+            ->all();
+
+        return view('pages.home', ['programs' => $featuredPrograms]);
     }
 
     public function programsIndex()
@@ -146,6 +153,13 @@ class PageController extends Controller
                     '“I didn\'t realize how much I needed help until they showed up. It gave me space to breathe again.”',
                     '“Having someone help with the basics made such a difference in how I showed up for my home.”',
                 ],
+                'testimonials' => [
+                    [
+                        'quote' => "You have no idea how grateful, thankful, appreciative I am… I don't have enough words!!!! They relieved my stress!!! Please extend my gratitude.",
+                        'name' => 'Judith',
+                        'role' => 'Foster Parent',
+                    ],
+                ],
                 'cta' => ['label' => 'Request Support', 'route' => 'home', 'anchor' => '#get-in-touch'],
             ],
 
@@ -211,6 +225,13 @@ class PageController extends Controller
                     ['heading' => 'How It Works', 'text' => 'Workshops are hosted monthly, shaped directly by caregiver feedback, and facilitated in a supportive group environment — practical, inspiring, and responsive to your reality.'],
                 ],
                 'quotes' => [],
+                'testimonials' => [
+                    [
+                        'quote' => 'These spaces gave me permission to pause, breathe, and reflect without pressure. What stood out most was the no judgment energy. I could show up exactly as I am and still feel supported. I left feeling lighter, more grounded, and encouraged to keep choosing myself too.',
+                        'name' => 'C. F.',
+                        'role' => 'Kinship Caregiver',
+                    ],
+                ],
                 'cta' => ['label' => 'Join the Next Workshop', 'route' => 'events'],
             ],
 
