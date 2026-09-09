@@ -17,7 +17,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => env('ADMIN_NAME', 'Admin'),
                 'fullname' => env('ADMIN_NAME', 'Admin'),
-                'password' => Hash::make(env('ADMIN_PASSWORD', 'change-me-now')),
+                'password' => Hash::make(env('ADMIN_PASSWORD')),
             ]
         );
 
