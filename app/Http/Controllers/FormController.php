@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\FormSubmissionReceived;
 use App\Models\Submission;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class FormController extends Controller
 {
@@ -28,13 +31,15 @@ class FormController extends Controller
             '_token', 'name', 'first_name', 'last_name', 'email', 'phone', 'website',
         ]);
 
-        Submission::create([
+        $submission = Submission::create([
             'type' => $type,
             'name' => $name ?: null,
             'email' => $request->input('email'),
             'phone' => $request->input('phone'),
             'data' => $data,
         ]);
+
+        $this->notify($submission);
 
         return back()->with('success', match ($type) {
             'support' => 'Your support request has been received. Our team will follow up as soon as possible.',
@@ -43,5 +48,24 @@ class FormController extends Controller
             'sponsorship' => 'Thank you for your interest in sponsoring. We will reach out shortly.',
             default => 'Thank you for reaching out. We will get back to you soon.',
         });
+    }
+
+    /**
+     * Email a copy of the submission to the inbox configured for its type
+     * (see config/forms.php). Failure here must not break the submission.
+     */
+    private function notify(Submission $submission): void
+    {
+        $inbox = config("forms.notifications.{$submission->type}");
+
+        if (! $inbox) {
+            return;
+        }
+
+        try {
+            Mail::to($inbox)->send(new FormSubmissionReceived($submission));
+        } catch (\Throwable $e) {
+            Log::error("Failed to email {$submission->type} submission #{$submission->id}: ".$e->getMessage());
+        }
     }
 }

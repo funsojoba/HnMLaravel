@@ -6,7 +6,6 @@
 
 <section class="page-hero" style="background: var(--grad-hero), url('{{ $program['hero_image'] }}') center/cover no-repeat;">
     <div class="container">
-        <div style="font-size:3rem;margin-bottom:.6rem;">{{ $program['icon'] }}</div>
         <h1>{{ $program['title'] }}</h1>
         <p>{{ $program['tagline'] }}</p>
     </div>

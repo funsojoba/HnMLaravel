@@ -49,7 +49,7 @@
         <div class="card">
             <h3>Contact Us</h3>
             <p>Questions about this policy? Contact us at
-            <a href="mailto:info@heartsandmind.org">info@heartsandmind.org</a> or (905) 668-9608.</p>
+            <a href="mailto:info@heartsandmind.org">info@heartsandmind.org</a> or (289) 356-1874.</p>
         </div>
     </div>
 </section>

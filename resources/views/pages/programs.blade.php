@@ -17,7 +17,6 @@
         <div class="grid grid-3">
             @foreach ($programs as $slug => $program)
                 <a href="{{ route('program', $slug) }}" class="card reveal" style="display:block;">
-                    <div class="icon">{{ $program['icon'] }}</div>
                     <h3>{{ $program['title'] }}</h3>
                     <p>{{ $program['tagline'] }}</p>
                     <span class="card-link">Learn more →</span>

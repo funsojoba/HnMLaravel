@@ -80,7 +80,7 @@
                 <ul class="footer-list">
                     <li>✉️ <a href="mailto:info@heartsandmind.org">info@heartsandmind.org</a></li>
                     <li>✉️ <a href="mailto:heartsandmindfc@gmail.com">heartsandmindfc@gmail.com</a></li>
-                    <li>📞 <a href="tel:+19056689608">(905) 668-9608</a></li>
+                    <li>📞 <a href="tel:+2893561874">(289) 356-1874</a></li>
                 </ul>
             </div>
             <div>

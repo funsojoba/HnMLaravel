@@ -127,11 +127,10 @@ class PageController extends Controller
     {
         return [
             'hearts-home-relief-support' => [
-                'icon' => '🏠',
                 'title' => 'Home Management Program',
                 'tagline' => 'A Helping Hand When You Need It Most',
                 'hero_image' => '/images/Relief/relief-1.jpeg',
-                'images' => ['/images/Relief/relief-2.jpeg', '/images/Relief/relief-3.jpeg', '/images/Relief/relief-4.jpeg'],
+                'images' => ['/images/Relief/relief-2.jpeg', '/images/Relief/relief-1.jpeg', '/images/Relief/relief-4.jpeg'],
                 'intro' => "You do not have to do this alone. Caregiving comes with unique challenges, and asking for support is a sign of strength. Hearts and Mind Foster Community is here to walk alongside foster parents and kinship caregivers by providing practical support, encouragement, education, and community connection. Some days, it's not the big things that feel overwhelming. It's the laundry that never ends, the dishes in the sink, the meals that still need to be prepared, and trying to keep up with everything while caring for the children in your home. Our Home Management program is here to help. Through the support of our trained volunteers, we provide practical, in-home assistance that gives foster parents and kinship caregivers a chance to catch their breath. Whether it's helping with laundry, light housekeeping, meal preparation, organizing your space, or running errands and decluttering, we're here to lighten the load so you can focus on what matters most. Sometimes, having someone show up to help for a few hours can make all the difference. At Hearts and Mind, we believe caring for caregivers is just as important as caring for children. You don't have to do it all alone. We're here to support you, one helping hand at a time.",
                 'sections' => [
                     ['heading' => 'What We Provide', 'list' => [
@@ -164,11 +163,10 @@ class PageController extends Controller
             ],
 
             'heart-and-home-closet' => [
-                'icon' => '🧺',
                 'title' => 'Heart and Home Closet',
                 'tagline' => 'Helping Caregivers Welcome Children with Dignity',
                 'hero_image' => '/images/Relief/relief-2.jpeg',
-                'images' => ['/images/Relief/relief-4.jpeg', '/images/Relief/relief-3.jpeg'],
+                'images' => ['/images/Relief/relief-4.jpeg', '/images/Relief/relief-1.jpeg'],
                 'intro' => "When children enter foster care or kinship care, they don't always arrive with the essentials they need. Caregivers are often faced with providing clothing, toiletries, bedding, school supplies, and comfort items at a moment's notice, sometimes before funding or agency resources become available. The Heart and Home Closet was created to bridge that gap. By providing practical essentials when they are needed most, we help reduce the stress of unexpected placements and ensure children feel welcomed, cared for, and supported from the very beginning.",
                 'sections' => [
                     ['heading' => 'Welcome Home Kits', 'text' => 'One of the first ways we support caregivers is through our Welcome Home Kits. Prepared for different age groups, these ready-to-go kits contain essential items that help children settle into their new environment with comfort and dignity while giving caregivers immediate peace of mind. Depending on availability, kits may include:', 'list' => [
@@ -209,7 +207,6 @@ class PageController extends Controller
             ],
 
             'reflect-renew-workshops' => [
-                'icon' => '🔄',
                 'title' => 'Reflect & Renew Workshops',
                 'tagline' => 'Supporting you as a person, not just a caregiver.',
                 'hero_image' => '/images/Workshop/Workshop-1.jpg',
@@ -236,7 +233,6 @@ class PageController extends Controller
             ],
 
             'coaching-mentorship-program' => [
-                'icon' => '🤝',
                 'title' => 'Coaching & Mentorship Program',
                 'tagline' => 'Guidance from people who understand.',
                 'hero_image' => '/images/Coaching/Coaching-and-Mentorship-1.jpg',
@@ -255,7 +251,6 @@ class PageController extends Controller
             ],
 
             'caregiver-circle' => [
-                'icon' => '🌐',
                 'title' => 'Hearts and Mind Support Group (Caregiver Circle)',
                 'tagline' => 'A support space for foster parents, kinship caregivers and families.',
                 'hero_image' => '/images/caregiver-circle-hero.jpg',
@@ -281,7 +276,6 @@ class PageController extends Controller
             ],
 
             'hearts-brunch-series' => [
-                'icon' => '🍽️',
                 'title' => 'Hearts & Brunch Series',
                 'tagline' => 'Connection, community, and care.',
                 'hero_image' => '/images/Brunch/Brunch-3.jpg',

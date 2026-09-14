@@ -4,11 +4,16 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Event;
+use App\Services\CloudinaryUploader;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class EventController extends Controller
 {
+    public function __construct(private CloudinaryUploader $cloudinary)
+    {
+    }
+
     public function index()
     {
         $events = Event::orderByDesc('event_date')->paginate(25);
@@ -41,14 +46,10 @@ class EventController extends Controller
         $data = $this->validated($request);
 
         if ($request->boolean('remove_flier')) {
-            if ($event->event_flier) {
-                Storage::disk('public')->delete($event->event_flier);
-            }
+            $this->deleteFlier($event->event_flier);
             $data['event_flier'] = null;
         } elseif ($newFlier = $this->storeFlier($request)) {
-            if ($event->event_flier) {
-                Storage::disk('public')->delete($event->event_flier);
-            }
+            $this->deleteFlier($event->event_flier);
             $data['event_flier'] = $newFlier;
         }
 
@@ -59,22 +60,43 @@ class EventController extends Controller
 
     public function destroy(Event $event)
     {
-        if ($event->event_flier) {
-            Storage::disk('public')->delete($event->event_flier);
-        }
+        $this->deleteFlier($event->event_flier);
 
         $event->delete();
 
         return redirect()->route('admin.events.index')->with('success', 'Event deleted.');
     }
 
+    /**
+     * Upload the flier to Cloudinary and return its delivery URL (persisted
+     * verbatim in the event_flier column and rendered on the frontend).
+     */
     private function storeFlier(Request $request): ?string
     {
         if (! $request->hasFile('event_flier')) {
             return null;
         }
 
-        return $request->file('event_flier')->store('event-fliers', 'public');
+        return $this->cloudinary->upload($request->file('event_flier'), 'event-fliers');
+    }
+
+    /**
+     * Remove a flier. Cloudinary URLs are deleted from Cloudinary; legacy local
+     * paths (stored before this switch) are removed from the public disk.
+     */
+    private function deleteFlier(?string $flier): void
+    {
+        if (! $flier) {
+            return;
+        }
+
+        if (str_starts_with($flier, 'http://') || str_starts_with($flier, 'https://')) {
+            rescue(fn () => $this->cloudinary->deleteByUrl($flier), report: false);
+
+            return;
+        }
+
+        Storage::disk('public')->delete($flier);
     }
 
     private function validated(Request $request): array

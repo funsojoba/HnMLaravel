@@ -32,7 +32,7 @@
     <tr><th>Date</th><th>Email</th><th>Amount</th><th>Frequency</th><th>Status</th></tr>
     @forelse ($recentDonations as $d)
         <tr>
-            <td>{{ $d->created_at->format('M j, Y') }}</td>
+            <td>{{ $d->created_at->format('M j, Y g:i A') }}</td>
             <td>{{ $d->email ?? '—' }}</td>
             <td>{{ $d->amount_formatted }}</td>
             <td>{{ $d->frequency === 'monthly' ? 'Monthly' : 'One-time' }}</td>
