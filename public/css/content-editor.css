@@ -1,0 +1,131 @@
+.editor-bar {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .6rem 1.2rem;
+    background: #1f1535;
+    color: #fff;
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.editor-bar-exit {
+    color: #fff;
+    background: rgba(255, 255, 255, .15);
+    padding: .35rem .8rem;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.editor-bar-exit:hover {
+    background: rgba(255, 255, 255, .28);
+}
+
+[data-editable] {
+    outline: 1px dashed transparent;
+    outline-offset: 2px;
+    cursor: pointer;
+    transition: outline-color .15s, background-color .15s;
+    position: relative;
+}
+
+[data-editable]:hover {
+    outline: 2px dashed #7c3aed;
+    background-color: rgba(124, 58, 237, .06);
+}
+
+[data-editable]:hover::before {
+    content: "Click to edit";
+    position: absolute;
+    top: -1.6rem;
+    left: 0;
+    background: #7c3aed;
+    color: #fff;
+    font-size: .7rem;
+    font-weight: 700;
+    padding: .2rem .5rem;
+    border-radius: 6px;
+    white-space: nowrap;
+    z-index: 10;
+}
+
+.content-editor-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 12, 36, .55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    padding: 1.5rem;
+}
+
+.content-editor-panel {
+    background: #fff;
+    border-radius: 14px;
+    width: 100%;
+    max-width: 640px;
+    max-height: 85vh;
+    overflow: auto;
+    padding: 1.4rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .3);
+}
+
+.content-editor-panel h3 {
+    margin: 0 0 1rem;
+    font-size: 1.05rem;
+}
+
+.content-editor-panel textarea {
+    width: 100%;
+    min-height: 120px;
+    font: inherit;
+    padding: .6rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    resize: vertical;
+}
+
+.content-editor-panel .ql-container {
+    min-height: 200px;
+}
+
+.content-editor-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: .6rem;
+    margin-top: 1rem;
+}
+
+.content-editor-actions button {
+    border: none;
+    border-radius: 8px;
+    padding: .55rem 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.content-editor-save {
+    background: #7c3aed;
+    color: #fff;
+}
+
+.content-editor-cancel {
+    background: #eee;
+    color: #333;
+}
+
+.content-editor-panel input[type="file"] {
+    display: block;
+    margin-bottom: .6rem;
+}
+
+.content-editor-panel img.content-editor-preview {
+    max-width: 100%;
+    border-radius: 8px;
+    margin-bottom: .8rem;
+}

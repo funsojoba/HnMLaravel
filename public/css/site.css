@@ -450,6 +450,28 @@ details.faq p { margin-top: .8rem; color: var(--muted); font-size: .95rem; }
 .page-hero.has-slider { padding-top: calc(clamp(4.7rem, 10.7vw, 8rem) + 25px); padding-bottom: calc(clamp(4.7rem, 10.7vw, 8rem) + 25px); }
 .split .visual.has-slider { min-height: 370px; }
 
+/* ---------- Blog post content ---------- */
+.prose { font-size: 1.05rem; line-height: 1.75; color: var(--ink, #241a35); }
+.prose h2 { font-size: 1.5rem; margin: 2rem 0 .8rem; }
+.prose h3 { font-size: 1.22rem; margin: 1.6rem 0 .6rem; }
+.prose p { margin-bottom: 1.1rem; }
+.prose a { color: var(--purple-700); text-decoration: underline; }
+.prose ul, .prose ol { margin: 0 0 1.1rem 1.4rem; }
+.prose li { margin-bottom: .4rem; }
+.prose img { max-width: 100%; border-radius: 16px; margin: 1.4rem 0; display: block; }
+.prose blockquote {
+  border-left: 4px solid var(--purple-500); background: var(--purple-50);
+  padding: 1rem 1.4rem; margin: 1.4rem 0; border-radius: 0 12px 12px 0; color: var(--purple-800); font-style: italic;
+}
+.prose strong { font-weight: 800; }
+
+/* ---------- Pagination (public pages) ---------- */
+.pagination { display: flex; gap: .4rem; margin-top: 2rem; flex-wrap: wrap; justify-content: center; }
+.pagination > div { display: flex; gap: .4rem; flex-wrap: wrap; justify-content: center; }
+.pagination a, .pagination span { padding: .5rem .95rem; border-radius: 10px; background: #fff; font-size: .88rem; font-weight: 700; color: var(--purple-700); box-shadow: var(--shadow-sm); }
+.pagination span[aria-current="page"] span { background: var(--grad-brand); color: #fff; box-shadow: none; }
+.pagination span.disabled { color: var(--muted); }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
   .nav-links {

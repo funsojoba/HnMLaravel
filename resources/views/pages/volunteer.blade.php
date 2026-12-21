@@ -4,65 +4,67 @@
 
 @section('content')
 
-<section class="page-hero" style="background: var(--grad-hero), url('/images/volunteer-hero.jpg') center/cover no-repeat;">
+<x-editable-bg key="volunteer.hero.image" page="volunteer" src="/images/volunteer-hero.jpg" class="page-hero">
     <div class="container">
         <span class="eyebrow" style="color:var(--gold-500);">Get Involved</span>
-        <h1>Every Child Deserves a Supported Caregiver. You Can Help Make That Possible.</h1>
-        <p>At Hearts and Mind Foster Community, our volunteers are at the heart of everything we do. Whether you're preparing Home Kits, organizing the Heart and Home Closet, supporting workshops, assisting with our Home Management Program, or sharing your professional skills, your time helps caregivers feel supported and children feel welcomed.</p>
-        <p style="margin-top:.8rem;">Join a compassionate community that's making a meaningful impact, one caregiver at a time.</p>
+        <x-editable key="volunteer.hero.heading" page="volunteer" type="text" tag="h1">Every Child Deserves a Supported Caregiver. You Can Help Make That Possible.</x-editable>
+        <x-editable key="volunteer.hero.body" page="volunteer" type="richtext" tag="div">
+            <p>At Hearts and Mind Foster Community, our volunteers are at the heart of everything we do. Whether you're preparing Home Kits, organizing the Heart and Home Closet, supporting workshops, assisting with our Home Management Program, or sharing your professional skills, your time helps caregivers feel supported and children feel welcomed.</p>
+            <p style="margin-top:.8rem;">Join a compassionate community that's making a meaningful impact, one caregiver at a time.</p>
+        </x-editable>
         <a href="#apply" class="btn btn-gold" style="margin-top:1.6rem;">Become a Volunteer</a>
     </div>
-</section>
+</x-editable-bg>
 
 {{-- ============ WHERE YOU CAN MAKE AN IMPACT ============ --}}
 <section class="section">
     <div class="container">
         <div class="center" style="margin-bottom:2.6rem;">
             <span class="eyebrow">Get Involved</span>
-            <h2 class="section-title">Where You Can Make an Impact</h2>
+            <x-editable key="volunteer.impact.heading" page="volunteer" type="text" tag="h2" class="section-title">Where You Can Make an Impact</x-editable>
         </div>
         <div class="grid grid-3">
             <div class="reveal">
                 <div class="gallery-photo" style="margin-bottom:1rem;">
-                    <img src="/images/Relief/relief-4.jpeg" alt="Volunteers organizing the Heart and Home Closet">
+                    <x-editable-image key="volunteer.impact.card1.image" page="volunteer" src="/images/Relief/relief-4.jpeg" alt="Volunteers organizing the Heart and Home Closet" />
                 </div>
-                <h3>Heart and Home Closet</h3>
-                <p style="color:var(--muted);font-size:.95rem;">Help organize donations, prepare Welcome Home Kits, maintain inventory, and assist during Community Closet Days, ensuring caregivers have access to essential resources when they need them most.</p>
+                <x-editable key="volunteer.impact.card1.title" page="volunteer" type="text" tag="h3">Heart and Home Closet</x-editable>
+                <x-editable key="volunteer.impact.card1.body" page="volunteer" type="text" tag="p" style="color:var(--muted);font-size:.95rem;">Help organize donations, prepare Welcome Home Kits, maintain inventory, and assist during Community Closet Days, ensuring caregivers have access to essential resources when they need them most.</x-editable>
             </div>
             <div class="reveal">
                 <div class="gallery-photo" style="margin-bottom:1rem;">
-                    <img src="/images/Relief/relief-1.jpeg" alt="Volunteers supporting the Home Management Program">
+                    <x-editable-image key="volunteer.impact.card2.image" page="volunteer" src="/images/Relief/relief-1.jpeg" alt="Volunteers supporting the Home Management Program" />
                 </div>
-                <h3>Home Management Program</h3>
-                <p style="color:var(--muted);font-size:.95rem;">Support caregivers by providing practical household assistance such as meal preparation, home organization, laundry, light housekeeping, moving support, and errands, helping restore balance during challenging seasons.</p>
+                <x-editable key="volunteer.impact.card2.title" page="volunteer" type="text" tag="h3">Home Management Program</x-editable>
+                <x-editable key="volunteer.impact.card2.body" page="volunteer" type="text" tag="p" style="color:var(--muted);font-size:.95rem;">Support caregivers by providing practical household assistance such as meal preparation, home organization, laundry, light housekeeping, moving support, and errands, helping restore balance during challenging seasons.</x-editable>
             </div>
             <div class="reveal">
                 <div class="gallery-photo" style="margin-bottom:1rem;">
-                    <img src="/images/Brunch/Brunch-1.jpg" alt="Volunteers at a Hearts and Mind Brunchin event">
+                    <x-editable-image key="volunteer.impact.card3.image" page="volunteer" src="/images/Brunch/Brunch-1.jpg" alt="Volunteers at a Hearts and Mind Brunchin event" />
                 </div>
-                <h3>Hearts and Mind Brunchin'</h3>
-                <p style="color:var(--muted);font-size:.95rem;">Help create welcoming gatherings where caregivers can connect and build community. Volunteers assist with coordinating venues, registrations, hospitality, photography, refreshments, and creating meaningful experiences for every attendee.</p>
+                <x-editable key="volunteer.impact.card3.title" page="volunteer" type="text" tag="h3">Hearts and Mind Brunchin'</x-editable>
+                <x-editable key="volunteer.impact.card3.body" page="volunteer" type="text" tag="p" style="color:var(--muted);font-size:.95rem;">Help create welcoming gatherings where caregivers can connect and build community. Volunteers assist with coordinating venues, registrations, hospitality, photography, refreshments, and creating meaningful experiences for every attendee.</x-editable>
             </div>
             <div class="reveal">
                 <div class="gallery-photo" style="margin-bottom:1rem;">
-                    <img src="/images/Workshop/Workshop-1.jpg" alt="Volunteers at a Reflect and Renew Workshop">
+                    <x-editable-image key="volunteer.impact.card4.image" page="volunteer" src="/images/Workshop/Workshop-1.jpg" alt="Volunteers at a Reflect and Renew Workshop" />
                 </div>
-                <h3>Reflect and Renew Workshops</h3>
-                <p style="color:var(--muted);font-size:.95rem;">Support our virtual and in person workshops by preparing resources, coordinating speakers, assisting with registrations, facilitating virtual sessions, and helping create engaging learning experiences for caregivers.</p>
+                <x-editable key="volunteer.impact.card4.title" page="volunteer" type="text" tag="h3">Reflect and Renew Workshops</x-editable>
+                <x-editable key="volunteer.impact.card4.body" page="volunteer" type="text" tag="p" style="color:var(--muted);font-size:.95rem;">Support our virtual and in person workshops by preparing resources, coordinating speakers, assisting with registrations, facilitating virtual sessions, and helping create engaging learning experiences for caregivers.</x-editable>
             </div>
             <div class="reveal">
                 <div class="gallery-photo" style="margin-bottom:1rem;">
-                    <img src="/images/Coaching/Coaching-and-Mentorship-3.jpg" alt="A coaching, mentorship and support group session">
+                    <x-editable-image key="volunteer.impact.card5.image" page="volunteer" src="/images/Coaching/Coaching-and-Mentorship-3.jpg" alt="A coaching, mentorship and support group session" />
                 </div>
-                <h3>Coaching, Mentorship, and Support Groups</h3>
-                <p style="color:var(--muted);font-size:.95rem;">Support caregivers behind the scenes by assisting with administrative tasks, preparing resources, coordinating schedules, and helping create welcoming spaces where caregivers can learn, grow, and connect.</p>
+                <x-editable key="volunteer.impact.card5.title" page="volunteer" type="text" tag="h3">Coaching, Mentorship, and Support Groups</x-editable>
+                <x-editable key="volunteer.impact.card5.body" page="volunteer" type="text" tag="p" style="color:var(--muted);font-size:.95rem;">Support caregivers behind the scenes by assisting with administrative tasks, preparing resources, coordinating schedules, and helping create welcoming spaces where caregivers can learn, grow, and connect.</x-editable>
             </div>
             <div class="reveal">
                 <div class="gallery-photo" style="margin-bottom:1rem;">
-                    <img src="/images/Coaching/Coaching-and-Mentorship-1.jpg" alt="Community events and outreach">
+                    <x-editable-image key="volunteer.impact.card6.image" page="volunteer" src="/images/Coaching/Coaching-and-Mentorship-1.jpg" alt="Community events and outreach" />
                 </div>
-                <h3>Community Events and Outreach</h3>
-                <p style="color:var(--muted);font-size:.95rem;">Represent Hearts and Mind at community events, awareness campaigns, fundraising initiatives, collection drives, and family events while helping us build meaningful connections throughout the community.</p>
+                <x-editable key="volunteer.impact.card6.title" page="volunteer" type="text" tag="h3">Community Events and Outreach</x-editable>
+                <x-editable key="volunteer.impact.card6.body" page="volunteer" type="text" tag="p" style="color:var(--muted);font-size:.95rem;">Represent Hearts and Mind at community events, awareness campaigns, fundraising initiatives, collection drives, and family events while helping us build meaningful connections throughout the community.</x-editable>
             </div>
         </div>
     </div>
@@ -73,20 +75,22 @@
     <div class="container">
         <div class="split" style="align-items:center;">
             <div class="visual reveal">
-                <img src="/images/Brunch/Brunch-7.jpg" alt="A team of professional volunteers and student placements">
+                <x-editable-image key="volunteer.professionals.image" page="volunteer" src="/images/Brunch/Brunch-7.jpg" alt="A team of professional volunteers and student placements" />
             </div>
             <div class="reveal">
                 <span class="eyebrow">For Students &amp; Professionals</span>
-                <h2 class="section-title">Professional Volunteers and Student Placements</h2>
-                <p style="color:var(--muted);margin-bottom:1rem;">
-                    Whether you're a student looking for meaningful placement experience or a professional wanting to
-                    give back, there's a place for you at Hearts and Mind.
-                </p>
-                <p style="color:var(--muted);margin-bottom:1.4rem;">
-                    We welcome volunteers from a variety of backgrounds, including Social Work, Child and Youth Care,
-                    Developmental Services, Personal Support Work, Mental Health, Education, Marketing, Photography,
-                    Event Planning, Administration, Salesforce, and many other professional fields.
-                </p>
+                <x-editable key="volunteer.professionals.heading" page="volunteer" type="text" tag="h2" class="section-title">Professional Volunteers and Student Placements</x-editable>
+                <x-editable key="volunteer.professionals.body" page="volunteer" type="richtext" tag="div" class="prose">
+                    <p style="color:var(--muted);margin-bottom:1rem;">
+                        Whether you're a student looking for meaningful placement experience or a professional wanting to
+                        give back, there's a place for you at Hearts and Mind.
+                    </p>
+                    <p style="color:var(--muted);margin-bottom:1.4rem;">
+                        We welcome volunteers from a variety of backgrounds, including Social Work, Child and Youth Care,
+                        Developmental Services, Personal Support Work, Mental Health, Education, Marketing, Photography,
+                        Event Planning, Administration, Salesforce, and many other professional fields.
+                    </p>
+                </x-editable>
                 <a href="#apply" class="btn btn-purple">Apply for a Student Placement</a>
             </div>
         </div>
@@ -98,13 +102,13 @@
     <div class="container">
         <div class="center" style="margin-bottom:2.6rem;max-width:760px;margin-inline:auto;">
             <span class="eyebrow">The Impact You'll Make</span>
-            <h2 class="section-title">Every volunteer plays an important role in strengthening our community.</h2>
-            <p class="section-lead reveal" style="margin-inline:auto;">
+            <x-editable key="volunteer.made.heading" page="volunteer" type="text" tag="h2" class="section-title">Every volunteer plays an important role in strengthening our community.</x-editable>
+            <x-editable key="volunteer.made.body" page="volunteer" type="text" tag="p" class="section-lead reveal" style="margin-inline:auto;">
                 Our volunteers help prepare Welcome Home Kits, organize the Heart and Home Closet, support our Home
                 Management Program, assist with workshops and events, and create welcoming spaces where caregivers
                 feel seen, supported, and connected. Every hour you give helps strengthen families and create
                 brighter beginnings for children.
-            </p>
+            </x-editable>
         </div>
         <div class="grid grid-3">
             @foreach ([
@@ -156,8 +160,8 @@
 <section class="section section-alt">
     <div class="container">
         <div class="cta-band reveal">
-            <h2>Ready to Make a Difference?</h2>
-            <p>Whether you can volunteer once a month or every week, your time and talents can make a lasting difference. Together, we can ensure every caregiver feels supported, every child is welcomed with dignity, and every family has a community they can count on.</p>
+            <x-editable key="volunteer.cta.heading" page="volunteer" type="text" tag="h2">Ready to Make a Difference?</x-editable>
+            <x-editable key="volunteer.cta.body" page="volunteer" type="text" tag="p">Whether you can volunteer once a month or every week, your time and talents can make a lasting difference. Together, we can ensure every caregiver feels supported, every child is welcomed with dignity, and every family has a community they can count on.</x-editable>
             <a href="#apply" class="btn btn-light" style="margin-right:.6rem;">Apply to Volunteer</a>
             <a href="{{ route('home') }}#get-in-touch-contact" class="btn btn-gold">Contact Us</a>
         </div>
@@ -178,11 +182,11 @@
             @csrf
             <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
             <span class="eyebrow">Volunteer Details</span>
-            <h2 class="section-title" style="font-size:1.6rem;">Volunteer Application</h2>
-            <p style="color:var(--muted);font-size:.92rem;margin:.4rem 0 1.6rem;">
+            <x-editable key="volunteer.form.heading" page="volunteer" type="text" tag="h2" class="section-title" style="font-size:1.6rem;">Volunteer Application</x-editable>
+            <x-editable key="volunteer.form.intro" page="volunteer" type="text" tag="p" style="color:var(--muted);font-size:.92rem;margin:.4rem 0 1.6rem;">
                 Tell us a bit about yourself and how you'd like to support foster families.
                 Your application will be reviewed before approval.
-            </p>
+            </x-editable>
 
             <h3 style="margin-bottom:1rem;">Personal Info</h3>
             <div class="form-grid">

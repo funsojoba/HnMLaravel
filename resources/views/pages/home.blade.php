@@ -5,40 +5,42 @@
 @section('content')
 
 {{-- ============ HERO ============ --}}
-<section class="hero">
+<x-editable-bg key="home.hero.image" page="home" src="/images/hero1.jpg" class="hero">
     <div class="container">
-        <h1>Hearts And Mind</h1>
+        <x-editable key="home.hero.heading" page="home" type="text" tag="h1">Hearts And Mind</x-editable>
         <div class="tagline">
             <span>Supporting Caregivers</span><span class="dot"></span>
             <span>Strengthening Families</span><span class="dot"></span>
             <span>Building Community</span>
         </div>
-        <p class="hero-sub">Empowering foster parents, kinship caregivers and families with resources, relational guidance, and in-home support.</p>
+        <x-editable key="home.hero.sub" page="home" type="text" tag="p" class="hero-sub">Empowering foster parents, kinship caregivers and families with resources, relational guidance, and in-home support.</x-editable>
         <a href="{{ route('donate') }}" class="btn btn-gold">Donate ♥</a>
         <a href="{{ route('volunteer') }}" class="btn btn-light" style="margin-left:.6rem;">Volunteer With Us</a>
     </div>
-</section>
+</x-editable-bg>
 
 {{-- ============ ABOUT TEASER ============ --}}
 <section class="section">
     <div class="container split">
         <div class="reveal">
             <span class="eyebrow">Who We Are</span>
-            <h2 class="section-title">About Hearts &amp; Mind</h2>
-            <p class="section-lead" style="margin-bottom:1rem;">
-                At Hearts and Mind Foster Community, we believe that supporting caregivers is one of the most powerful ways to change a child's life. Every caregiver who feels seen, supported, and empowered is better equipped to provide the stability, love, and guidance that children need to heal, grow, and thrive.
-            </p>
-            <p class="section-lead" style="margin-bottom:1.6rem;">
-                Through practical relief, emotional wellness, education, and meaningful community connections, we are building a community where no caregiver has to walk the journey alone.
-            </p>
+            <x-editable key="home.about.heading" page="home" type="text" tag="h2" class="section-title">About Hearts &amp; Mind</x-editable>
+            <x-editable key="home.about.body" page="home" type="richtext" tag="div" class="prose">
+                <p class="section-lead" style="margin-bottom:1rem;">
+                    At Hearts and Mind Foster Community, we believe that supporting caregivers is one of the most powerful ways to change a child's life. Every caregiver who feels seen, supported, and empowered is better equipped to provide the stability, love, and guidance that children need to heal, grow, and thrive.
+                </p>
+                <p class="section-lead" style="margin-bottom:1.6rem;">
+                    Through practical relief, emotional wellness, education, and meaningful community connections, we are building a community where no caregiver has to walk the journey alone.
+                </p>
+            </x-editable>
             <a href="{{ route('about') }}" class="btn btn-purple">Learn More</a>
         </div>
         <div class="visual reveal has-slider">
             <div class="slider">
-                <img src="/images/whoWeAre/who-we-are-1.jpeg" alt="Hearts and Mind community members together">
-                <img src="/images/whoWeAre/who-we-are-2.jpeg" alt="Hearts and Mind community members together">
-                <img src="/images/whoWeAre/who-we-are-3.jpeg" alt="Hearts and Mind community members together">
-                <img src="/images/whoWeAre/who-we-are-4.jpeg" alt="Hearts and Mind community members together">
+                <x-editable-image key="home.about.image1" page="home" src="/images/whoWeAre/who-we-are-1.jpeg" alt="Hearts and Mind community members together" />
+                <x-editable-image key="home.about.image2" page="home" src="/images/whoWeAre/who-we-are-2.jpeg" alt="Hearts and Mind community members together" />
+                <x-editable-image key="home.about.image3" page="home" src="/images/whoWeAre/who-we-are-3.jpeg" alt="Hearts and Mind community members together" />
+                <x-editable-image key="home.about.image4" page="home" src="/images/whoWeAre/who-we-are-4.jpeg" alt="Hearts and Mind community members together" />
             </div>
         </div>
     </div>
@@ -48,17 +50,19 @@
 <section class="section section-purple">
     <div class="container center" style="max-width:800px;margin-inline:auto;">
         <span class="eyebrow">Why We're Here</span>
-        <h2 class="section-title">Caregivers Change Lives. They Should Not Have to Do It Alone.</h2>
-        <p class="section-lead reveal" style="margin-inline:auto;margin-bottom:.9rem;">
-            Every day, foster parents and kinship caregivers open their homes and hearts to children who need
-            safety, stability, and belonging. While caregiving is incredibly rewarding, it also comes with unique
-            challenges that can often leave caregivers feeling overwhelmed, isolated, and exhausted.
-        </p>
-        <p class="section-lead reveal" style="margin-inline:auto;">
-            At Hearts and Mind Foster Community, we exist to change that. By providing practical support, emotional
-            encouragement, educational opportunities, and a strong community of peers and partners, we help
-            caregivers continue doing what they do best, caring for children with confidence, compassion, and hope.
-        </p>
+        <x-editable key="home.whyhere.heading" page="home" type="text" tag="h2" class="section-title">Caregivers Change Lives. They Should Not Have to Do It Alone.</x-editable>
+        <x-editable key="home.whyhere.body" page="home" type="richtext" tag="div" class="prose">
+            <p class="section-lead reveal" style="margin-inline:auto;margin-bottom:.9rem;">
+                Every day, foster parents and kinship caregivers open their homes and hearts to children who need
+                safety, stability, and belonging. While caregiving is incredibly rewarding, it also comes with unique
+                challenges that can often leave caregivers feeling overwhelmed, isolated, and exhausted.
+            </p>
+            <p class="section-lead reveal" style="margin-inline:auto;">
+                At Hearts and Mind Foster Community, we exist to change that. By providing practical support, emotional
+                encouragement, educational opportunities, and a strong community of peers and partners, we help
+                caregivers continue doing what they do best, caring for children with confidence, compassion, and hope.
+            </p>
+        </x-editable>
     </div>
 </section>
 
@@ -67,28 +71,28 @@
     <div class="container">
         <div class="center" style="margin-bottom:2.6rem;">
             <span class="eyebrow">What We Do</span>
-            <h2 class="section-title">How We Support Caregivers</h2>
+            <x-editable key="home.support.heading" page="home" type="text" tag="h2" class="section-title">How We Support Caregivers</x-editable>
         </div>
         <div class="grid grid-4">
             <div class="card reveal center">
                 <div class="icon" style="margin-inline:auto;">🏠</div>
-                <h3>Practical Relief</h3>
-                <p>Supporting caregivers through practical assistance and essential resources that reduce everyday stress and create space for what matters most.</p>
+                <x-editable key="home.support.card1.title" page="home" type="text" tag="h3">Practical Relief</x-editable>
+                <x-editable key="home.support.card1.body" page="home" type="text" tag="p">Supporting caregivers through practical assistance and essential resources that reduce everyday stress and create space for what matters most.</x-editable>
             </div>
             <div class="card reveal center">
                 <div class="icon" style="margin-inline:auto;">🌿</div>
-                <h3>Emotional Wellness</h3>
-                <p>Creating opportunities for caregivers to rest, reflect, connect, and care for their own wellbeing through workshops, support groups, and wellness focused experiences.</p>
+                <x-editable key="home.support.card2.title" page="home" type="text" tag="h3">Emotional Wellness</x-editable>
+                <x-editable key="home.support.card2.body" page="home" type="text" tag="p">Creating opportunities for caregivers to rest, reflect, connect, and care for their own wellbeing through workshops, support groups, and wellness focused experiences.</x-editable>
             </div>
             <div class="card reveal center">
                 <div class="icon" style="margin-inline:auto;">🤝</div>
-                <h3>Community Connection</h3>
-                <p>Bringing caregivers together through meaningful relationships, shared experiences, and a supportive community that understands their journey.</p>
+                <x-editable key="home.support.card3.title" page="home" type="text" tag="h3">Community Connection</x-editable>
+                <x-editable key="home.support.card3.body" page="home" type="text" tag="p">Bringing caregivers together through meaningful relationships, shared experiences, and a supportive community that understands their journey.</x-editable>
             </div>
             <div class="card reveal center">
                 <div class="icon" style="margin-inline:auto;">🌱</div>
-                <h3>Caregiver Growth</h3>
-                <p>Providing education, mentorship, and practical tools that strengthen caregivers and build confidence throughout every stage of caregiving.</p>
+                <x-editable key="home.support.card4.title" page="home" type="text" tag="h3">Caregiver Growth</x-editable>
+                <x-editable key="home.support.card4.body" page="home" type="text" tag="p">Providing education, mentorship, and practical tools that strengthen caregivers and build confidence throughout every stage of caregiving.</x-editable>
             </div>
         </div>
     </div>
@@ -99,8 +103,8 @@
     <div class="container">
         <div class="center" style="margin-bottom:2.6rem;max-width:700px;margin-inline:auto;">
             <span class="eyebrow">By the Numbers</span>
-            <h2 class="section-title">Our Impact at a Glance</h2>
-            <p class="section-lead reveal" style="margin-inline:auto;">Every number tells a story of lives touched, caregivers supported, and communities strengthened.</p>
+            <x-editable key="home.impact.heading" page="home" type="text" tag="h2" class="section-title">Our Impact at a Glance</x-editable>
+            <x-editable key="home.impact.lead" page="home" type="text" tag="p" class="section-lead reveal">Every number tells a story of lives touched, caregivers supported, and communities strengthened.</x-editable>
         </div>
         <div class="stats">
             <div class="stat reveal">
@@ -139,8 +143,8 @@
     <div class="container">
         <div class="center" style="margin-bottom:2.6rem;max-width:700px;margin-inline:auto;">
             <span class="eyebrow">What We Offer</span>
-            <h2 class="section-title">Our Programs</h2>
-            <p class="section-lead reveal" style="margin-inline:auto;">Every program at Hearts and Mind Foster Community exists to reduce caregiver burden while strengthening the wellbeing of families.</p>
+            <x-editable key="home.programs.heading" page="home" type="text" tag="h2" class="section-title">Our Programs</x-editable>
+            <x-editable key="home.programs.lead" page="home" type="text" tag="p" class="section-lead reveal" style="margin-inline:auto;">Every program at Hearts and Mind Foster Community exists to reduce caregiver burden while strengthening the wellbeing of families.</x-editable>
         </div>
         <div class="grid grid-3">
             @foreach ($programs as $slug => $program)
@@ -174,12 +178,12 @@
 <section class="section">
     <div class="container center" style="max-width:720px;margin-inline:auto;">
         <span class="eyebrow">In Their Words</span>
-        <h2 class="section-title">Stories from Our Community</h2>
-        <p class="section-lead reveal" style="margin-inline:auto;margin-bottom:1.6rem;">
+        <x-editable key="home.stories.heading" page="home" type="text" tag="h2" class="section-title">Stories from Our Community</x-editable>
+        <x-editable key="home.stories.body" page="home" type="text" tag="p" class="section-lead reveal" style="margin-inline:auto;margin-bottom:1.6rem;">
             Behind every program is a caregiver who felt supported, a volunteer who chose to serve, a student who
             discovered purpose, and a partner who believed in our mission. Their stories remind us that meaningful
             change begins with community.
-        </p>
+        </x-editable>
         <a href="{{ route('impact') }}#stories" class="btn btn-purple">Read Our Stories</a>
     </div>
 </section>
@@ -204,8 +208,8 @@
     <div class="container">
         <div class="center" style="margin-bottom:2.4rem;">
             <span class="eyebrow">We're Here For You</span>
-            <h2 class="section-title">Get In Touch</h2>
-            <p class="section-lead">Choose the form that best fits your needs.</p>
+            <x-editable key="home.contact.heading" page="home" type="text" tag="h2" class="section-title">Get In Touch</x-editable>
+            <x-editable key="home.contact.lead" page="home" type="text" tag="p" class="section-lead">Choose the form that best fits your needs.</x-editable>
         </div>
 
         @if (session('success'))
@@ -281,8 +285,8 @@
 <section class="section">
     <div class="container">
         <div class="cta-band reveal">
-            <h2>Together, We Can Build a Stronger Community for Caregivers.</h2>
-            <p>Every act of support creates a ripple effect that reaches children, families, and communities. Join us in ensuring that every caregiver feels seen, supported, and empowered.</p>
+            <x-editable key="home.cta.heading" page="home" type="text" tag="h2">Together, We Can Build a Stronger Community for Caregivers.</x-editable>
+            <x-editable key="home.cta.body" page="home" type="text" tag="p">Every act of support creates a ripple effect that reaches children, families, and communities. Join us in ensuring that every caregiver feels seen, supported, and empowered.</x-editable>
             <a href="#get-in-touch" class="btn btn-light" style="margin-right:.6rem;">Request Support</a>
             <a href="{{ route('donate') }}#circle-of-care" class="btn btn-light" style="margin-right:.6rem;">Join the Circle of Care</a>
             <a href="{{ route('give-help') }}" class="btn btn-gold">Get Involved</a>

@@ -2,7 +2,10 @@
 
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\BlogPostController;
 use App\Http\Controllers\Admin\EventController;
+use App\Http\Controllers\Admin\PageContentController;
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\DonationController;
 use App\Http\Controllers\FormController;
 use App\Http\Controllers\PageController;
@@ -25,6 +28,10 @@ Route::get('/volunteer', [PageController::class, 'volunteer'])->name('volunteer'
 Route::get('/privacy', [PageController::class, 'privacy'])->name('privacy');
 Route::get('/programs', [PageController::class, 'programsIndex'])->name('programs');
 Route::get('/program/{slug}', [PageController::class, 'program'])->name('program');
+
+// ---------- Blog ----------
+Route::get('/blog', [BlogController::class, 'index'])->name('blog');
+Route::get('/blog/{post:slug}', [BlogController::class, 'show'])->name('blog.show');
 
 // Calendar feed used by the homepage + events page
 Route::get('/api/events', [PageController::class, 'eventsJson'])->name('events.json');
@@ -58,5 +65,16 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/events/{event}/edit', [EventController::class, 'edit'])->name('events.edit');
         Route::put('/events/{event}', [EventController::class, 'update'])->name('events.update');
         Route::delete('/events/{event}', [EventController::class, 'destroy'])->name('events.destroy');
+
+        Route::patch('/content', [PageContentController::class, 'update'])->name('content.update');
+        Route::post('/content/image', [PageContentController::class, 'uploadImage'])->name('content.image');
+
+        Route::get('/blog', [BlogPostController::class, 'index'])->name('blog.index');
+        Route::get('/blog/create', [BlogPostController::class, 'create'])->name('blog.create');
+        Route::post('/blog', [BlogPostController::class, 'store'])->name('blog.store');
+        Route::post('/blog/upload-image', [BlogPostController::class, 'uploadImage'])->name('blog.upload-image');
+        Route::get('/blog/{post}/edit', [BlogPostController::class, 'edit'])->name('blog.edit');
+        Route::put('/blog/{post}', [BlogPostController::class, 'update'])->name('blog.update');
+        Route::delete('/blog/{post}', [BlogPostController::class, 'destroy'])->name('blog.destroy');
     });
 });

@@ -22,6 +22,10 @@
         <div class="label">Events</div>
     </div>
     <div class="card">
+        <div class="num">{{ $stats['blog_posts_count'] }}</div>
+        <div class="label">Blog posts</div>
+    </div>
+    <div class="card">
         <div class="num">{{ $stats['unread_submissions'] }}</div>
         <div class="label">Unread submissions</div>
     </div>

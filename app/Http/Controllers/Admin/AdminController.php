@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\BlogPost;
 use App\Models\Donation;
 use App\Models\Event;
 use App\Models\Submission;
@@ -15,6 +16,7 @@ class AdminController extends Controller
             'donations_total' => Donation::where('status', 'paid')->sum('amount_cents'),
             'donations_count' => Donation::where('status', 'paid')->count(),
             'events_count' => Event::count(),
+            'blog_posts_count' => BlogPost::count(),
             'unread_submissions' => Submission::where('is_read', false)->count(),
         ];
 

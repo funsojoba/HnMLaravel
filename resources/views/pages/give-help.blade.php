@@ -4,37 +4,37 @@
 
 @section('content')
 
-<section class="page-hero" style="background: var(--grad-hero), url('/images/give-help-hero.jpg') center/cover no-repeat;">
+<x-editable-bg key="give-help.hero.image" page="give-help" src="/images/give-help-hero.jpg" class="page-hero">
     <div class="container">
         <span class="eyebrow" style="color:var(--gold-500);">Partner With Us</span>
-        <h1>Your Support Keeps Families Strong</h1>
-        <p>Businesses, foundations, and community partners — join us to prevent burnout and keep foster placements stable.</p>
+        <x-editable key="give-help.hero.heading" page="give-help" type="text" tag="h1">Your Support Keeps Families Strong</x-editable>
+        <x-editable key="give-help.hero.intro" page="give-help" type="text" tag="p">Businesses, foundations, and community partners — join us to prevent burnout and keep foster placements stable.</x-editable>
         <a href="#sponsorship" class="btn btn-gold" style="margin-top:1.6rem;">Learn How to Help</a>
     </div>
-</section>
+</x-editable-bg>
 
 {{-- Sponsorship opportunities --}}
 <section class="section" id="sponsorship">
     <div class="container">
         <div class="center" style="margin-bottom:2.6rem;">
             <span class="eyebrow">Sponsorship Opportunities</span>
-            <h2 class="section-title">Ways to Partner</h2>
+            <x-editable key="give-help.ways.heading" page="give-help" type="text" tag="h2" class="section-title">Ways to Partner</x-editable>
         </div>
         <div class="grid grid-3">
             <div class="card reveal">
                 <div class="icon">🏢</div>
-                <h3>Corporate Partnerships</h3>
-                <p>Create meaningful impact in your community while advancing your corporate social responsibility goals — employee volunteer programs, matching gift initiatives, long-term strategic partnerships, and brand visibility and recognition.</p>
+                <x-editable key="give-help.ways.card1.title" page="give-help" type="text" tag="h3">Corporate Partnerships</x-editable>
+                <x-editable key="give-help.ways.card1.body" page="give-help" type="text" tag="p">Create meaningful impact in your community while advancing your corporate social responsibility goals — employee volunteer programs, matching gift initiatives, long-term strategic partnerships, and brand visibility and recognition.</x-editable>
             </div>
             <div class="card reveal">
                 <div class="icon">🏪</div>
-                <h3>Local Business Support</h3>
-                <p>Local shops, restaurants and service providers can sponsor brunches, donate services, or host community drives that directly support foster families nearby.</p>
+                <x-editable key="give-help.ways.card2.title" page="give-help" type="text" tag="h3">Local Business Support</x-editable>
+                <x-editable key="give-help.ways.card2.body" page="give-help" type="text" tag="p">Local shops, restaurants and service providers can sponsor brunches, donate services, or host community drives that directly support foster families nearby.</x-editable>
             </div>
             <div class="card reveal">
                 <div class="icon">🎁</div>
-                <h3>In-Kind Donations</h3>
-                <p>Goods and services — meals, supplies, gift cards, professional services — go straight to families and programs where they're needed most.</p>
+                <x-editable key="give-help.ways.card3.title" page="give-help" type="text" tag="h3">In-Kind Donations</x-editable>
+                <x-editable key="give-help.ways.card3.body" page="give-help" type="text" tag="p">Goods and services — meals, supplies, gift cards, professional services — go straight to families and programs where they're needed most.</x-editable>
             </div>
         </div>
     </div>
@@ -45,7 +45,7 @@
     <div class="container">
         <div class="center" style="margin-bottom:2.4rem;">
             <span class="eyebrow">Why Sponsor?</span>
-            <h2 class="section-title">The impact is measurable</h2>
+            <x-editable key="give-help.why.heading" page="give-help" type="text" tag="h2" class="section-title">The impact is measurable</x-editable>
         </div>
         <div class="stats" style="margin-bottom:2.4rem;">
             <div class="stat reveal"><div class="num">92%</div><div class="label">of our parents say sponsors' support reduced their stress</div></div>
@@ -64,20 +64,20 @@
     <div class="container">
         <div class="center" style="margin-bottom:2.4rem;">
             <span class="eyebrow">How Your Support Makes a Difference</span>
-            <h2 class="section-title">$1K → 40 hours of support → 2 families helped → 1 month of stability</h2>
+            <x-editable key="give-help.howitworks.heading" page="give-help" type="text" tag="h2" class="section-title">$1K → 40 hours of support → 2 families helped → 1 month of stability</x-editable>
         </div>
         <div class="grid grid-3 steps">
             <div class="card step reveal">
-                <h3>You Give</h3>
-                <p>Choose cash, in-kind, or employee volunteering.</p>
+                <x-editable key="give-help.howitworks.step1.title" page="give-help" type="text" tag="h3">You Give</x-editable>
+                <x-editable key="give-help.howitworks.step1.body" page="give-help" type="text" tag="p">Choose cash, in-kind, or employee volunteering.</x-editable>
             </div>
             <div class="card step reveal">
-                <h3>We Deliver</h3>
-                <p>Impact reports, measurable outcomes and transparent reporting you can trust.</p>
+                <x-editable key="give-help.howitworks.step2.title" page="give-help" type="text" tag="h3">We Deliver</x-editable>
+                <x-editable key="give-help.howitworks.step2.body" page="give-help" type="text" tag="p">Impact reports, measurable outcomes and transparent reporting you can trust.</x-editable>
             </div>
             <div class="card step reveal">
-                <h3>Families Thrive</h3>
-                <p>Fewer disruptions, more stable homes.</p>
+                <x-editable key="give-help.howitworks.step3.title" page="give-help" type="text" tag="h3">Families Thrive</x-editable>
+                <x-editable key="give-help.howitworks.step3.body" page="give-help" type="text" tag="p">Fewer disruptions, more stable homes.</x-editable>
             </div>
         </div>
         <div class="center" style="margin-top:2.2rem;">
@@ -91,27 +91,27 @@
     <div class="container" style="max-width:820px;">
         <div class="center" style="margin-bottom:2.2rem;">
             <span class="eyebrow">Sponsor FAQ</span>
-            <h2 class="section-title">Common Questions</h2>
+            <x-editable key="give-help.faq.heading" page="give-help" type="text" tag="h2" class="section-title">Common Questions</x-editable>
         </div>
         <details class="faq reveal">
-            <summary>Can we sponsor a specific program?</summary>
-            <p>Yes — you can direct your sponsorship toward a specific program such as relief packages, brunches, workshops, or cultural community support. Tell us your preference in the inquiry form below.</p>
+            <summary><x-editable key="give-help.faq.q1.question" page="give-help" type="text" tag="span">Can we sponsor a specific program?</x-editable></summary>
+            <x-editable key="give-help.faq.q1.answer" page="give-help" type="text" tag="p">Yes — you can direct your sponsorship toward a specific program such as relief packages, brunches, workshops, or cultural community support. Tell us your preference in the inquiry form below.</x-editable>
         </details>
         <details class="faq reveal">
-            <summary>Is my donation tax-deductible?</summary>
-            <p>Please contact us at info@heartsandmind.org for details on receipts for your contribution.</p>
+            <summary><x-editable key="give-help.faq.q2.question" page="give-help" type="text" tag="span">Is my donation tax-deductible?</x-editable></summary>
+            <x-editable key="give-help.faq.q2.answer" page="give-help" type="text" tag="p">Please contact us at info@heartsandmind.org for details on receipts for your contribution.</x-editable>
         </details>
         <details class="faq reveal">
-            <summary>How are sponsors recognized?</summary>
-            <p>Sponsors are featured in our sponsor spotlight, at events, and in program communications — with recognition tailored to your level of support.</p>
+            <summary><x-editable key="give-help.faq.q3.question" page="give-help" type="text" tag="span">How are sponsors recognized?</x-editable></summary>
+            <x-editable key="give-help.faq.q3.answer" page="give-help" type="text" tag="p">Sponsors are featured in our sponsor spotlight, at events, and in program communications — with recognition tailored to your level of support.</x-editable>
         </details>
         <details class="faq reveal">
-            <summary>What's the minimum sponsorship amount?</summary>
-            <p>There is no minimum — every contribution provides real hours of support to families. Reach out and we'll find the right fit.</p>
+            <summary><x-editable key="give-help.faq.q4.question" page="give-help" type="text" tag="span">What's the minimum sponsorship amount?</x-editable></summary>
+            <x-editable key="give-help.faq.q4.answer" page="give-help" type="text" tag="p">There is no minimum — every contribution provides real hours of support to families. Reach out and we'll find the right fit.</x-editable>
         </details>
         <details class="faq reveal">
-            <summary>Can we volunteer as a team?</summary>
-            <p>Absolutely. Corporate and community groups can volunteer together for meal prep, brunch setup, drives and more.</p>
+            <summary><x-editable key="give-help.faq.q5.question" page="give-help" type="text" tag="span">Can we volunteer as a team?</x-editable></summary>
+            <x-editable key="give-help.faq.q5.answer" page="give-help" type="text" tag="p">Absolutely. Corporate and community groups can volunteer together for meal prep, brunch setup, drives and more.</x-editable>
         </details>
     </div>
 </section>
@@ -121,7 +121,7 @@
     <div class="container">
         <div class="center" style="margin-bottom:2rem;">
             <span class="eyebrow">Current Sponsors / Partners Spotlight</span>
-            <h2 class="section-title">Thank you to our partners</h2>
+            <x-editable key="give-help.sponsors.heading" page="give-help" type="text" tag="h2" class="section-title">Thank you to our partners</x-editable>
         </div>
         <div class="sponsors reveal">
             @foreach ([
@@ -156,7 +156,7 @@
     <div class="container" style="max-width:860px;">
         <div class="center" style="margin-bottom:2.2rem;">
             <span class="eyebrow">Get Started</span>
-            <h2 class="section-title">Sponsorship Inquiry</h2>
+            <x-editable key="give-help.inquiry.heading" page="give-help" type="text" tag="h2" class="section-title">Sponsorship Inquiry</x-editable>
         </div>
 
         @if (session('success'))

@@ -7,8 +7,8 @@
 <section class="page-hero">
     <div class="container">
         <span class="eyebrow" style="color:var(--gold-500);">Meet the Team</span>
-        <h1>Leadership &amp; Management</h1>
-        <p>Behind Hearts and Mind Foster Community is a dedicated team of leaders, board members, volunteers, students, and community partners who are passionate about supporting caregivers and strengthening families.</p>
+        <x-editable key="about-leadership.hero.heading" page="about-leadership" type="text" tag="h1">Leadership &amp; Management</x-editable>
+        <x-editable key="about-leadership.hero.intro" page="about-leadership" type="text" tag="p">Behind Hearts and Mind Foster Community is a dedicated team of leaders, board members, volunteers, students, and community partners who are passionate about supporting caregivers and strengthening families.</x-editable>
     </div>
 </section>
 
@@ -22,19 +22,19 @@
     <div class="container">
         <div class="center" style="margin-bottom:2.6rem;">
             <span class="eyebrow">Leadership</span>
-            <h2 class="section-title">Abigail Wonuigwe</h2>
+            <x-editable key="about-leadership.abigail.group-heading" page="about-leadership" type="text" tag="h2" class="section-title">Abigail Wonuigwe</x-editable>
         </div>
         <div class="split" style="align-items:start;">
             <div class="reveal">
                 <div class="visual" style="min-height:440px;">
-                    <img src="/images/About/Abigail.jpg" alt="Abigail Wonuigwe">
+                    <x-editable-image key="about-leadership.abigail.image" page="about-leadership" src="/images/About/Abigail.jpg" alt="Abigail Wonuigwe" />
                 </div>
                 <div class="team-card" style="margin-top:1.2rem;">
-                    <h3>Abigail Wonuigwe</h3>
-                    <span class="role">Founder &amp; Executive Director</span>
+                    <x-editable key="about-leadership.abigail.name" page="about-leadership" type="text" tag="h3">Abigail Wonuigwe</x-editable>
+                    <x-editable key="about-leadership.abigail.role" page="about-leadership" type="text" tag="span" class="role">Founder &amp; Executive Director</x-editable>
                 </div>
             </div>
-            <div class="reveal">
+            <x-editable key="about-leadership.abigail.bio" page="about-leadership" type="richtext" tag="div" class="prose reveal">
                 <p style="color:var(--muted);margin-bottom:1rem;">
                     Abigail Wonuigwe founded Hearts and Mind Foster Community from a deeply held belief that
                     caregivers deserve care too.
@@ -60,7 +60,7 @@
                     Mind Foster Community becomes a place where every caregiver feels seen, supported, valued, and
                     reminded that they are never alone on their journey.
                 </p>
-            </div>
+            </x-editable>
         </div>
     </div>
 </section>
@@ -69,20 +69,20 @@
     <div class="container">
         <div class="center" style="margin-bottom:2.6rem;">
             <span class="eyebrow">Governance</span>
-            <h2 class="section-title">Board of Directors</h2>
+            <x-editable key="about-leadership.board.heading" page="about-leadership" type="text" tag="h2" class="section-title">Board of Directors</x-editable>
         </div>
 
         <div class="split" style="align-items:start;margin-bottom:3.5rem;">
             <div class="reveal">
                 <div class="visual" style="min-height:440px;">
-                    <img src="/images/About/Hazel-Williams-.jpg" alt="Hazel Williams">
+                    <x-editable-image key="about-leadership.hazel.image" page="about-leadership" src="/images/About/Hazel-Williams-.jpg" alt="Hazel Williams" />
                 </div>
                 <div class="team-card" style="margin-top:1.2rem;">
-                    <h3>Hazel Williams</h3>
-                    <span class="role">Board Chair</span>
+                    <x-editable key="about-leadership.hazel.name" page="about-leadership" type="text" tag="h3">Hazel Williams</x-editable>
+                    <x-editable key="about-leadership.hazel.role" page="about-leadership" type="text" tag="span" class="role">Board Chair</x-editable>
                 </div>
             </div>
-            <div class="reveal">
+            <x-editable key="about-leadership.hazel.bio" page="about-leadership" type="richtext" tag="div" class="prose reveal">
                 <p style="color:var(--muted);margin-bottom:1rem;">
                     Hazel currently serves as Chair of the Board, bringing her leadership, community experience, and
                     passion for strengthening support for children, families, foster parents, kinship caregivers, and
@@ -99,20 +99,20 @@
                     — a passion that naturally complements her work ensuring caregivers feel seen, supported, and
                     equipped to thrive.
                 </p>
-            </div>
+            </x-editable>
         </div>
 
         <div class="split" style="align-items:start;margin-bottom:3.5rem;">
             <div class="reveal" style="order:2;">
                 <div class="visual" style="min-height:440px;">
-                    <img src="/images/About/Chennell-Frederick.jpg" alt="Chennell Frederick, MSW">
+                    <x-editable-image key="about-leadership.chennell.image" page="about-leadership" src="/images/About/Chennell-Frederick.jpg" alt="Chennell Frederick, MSW" />
                 </div>
                 <div class="team-card" style="margin-top:1.2rem;">
-                    <h3>Chennell Frederick, MSW</h3>
-                    <span class="role">Vice Chair</span>
+                    <x-editable key="about-leadership.chennell.name" page="about-leadership" type="text" tag="h3">Chennell Frederick, MSW</x-editable>
+                    <x-editable key="about-leadership.chennell.role" page="about-leadership" type="text" tag="span" class="role">Vice Chair</x-editable>
                 </div>
             </div>
-            <div class="reveal" style="order:1;">
+            <x-editable key="about-leadership.chennell.bio" page="about-leadership" type="richtext" tag="div" class="prose reveal" style="order:1;">
                 <p style="color:var(--muted);margin-bottom:1rem;">
                     Chennell provides strategic leadership and governance in support of the organization's mission to
                     strengthen caregivers and improve outcomes for children and families.
@@ -127,20 +127,20 @@
                     realities, challenges, and rewards of caregiving, allowing her to lead with both professional
                     knowledge and personal understanding.
                 </p>
-            </div>
+            </x-editable>
         </div>
 
         <div class="split" style="align-items:start;">
             <div class="reveal">
                 <div class="visual" style="min-height:440px;">
-                    <img src="/images/About/Valerie.jpg" alt="Valerie Babundo">
+                    <x-editable-image key="about-leadership.valerie.image" page="about-leadership" src="/images/About/Valerie.jpg" alt="Valerie Babundo" />
                 </div>
                 <div class="team-card" style="margin-top:1.2rem;">
-                    <h3>Valerie Babundo</h3>
-                    <span class="role">Board Secretary</span>
+                    <x-editable key="about-leadership.valerie.name" page="about-leadership" type="text" tag="h3">Valerie Babundo</x-editable>
+                    <x-editable key="about-leadership.valerie.role" page="about-leadership" type="text" tag="span" class="role">Board Secretary</x-editable>
                 </div>
             </div>
-            <div class="reveal">
+            <x-editable key="about-leadership.valerie.bio" page="about-leadership" type="richtext" tag="div" class="prose reveal">
                 <p style="color:var(--muted);margin-bottom:1rem;">
                     Valerie serves as Board Secretary, contributing to the organization's governance, strategic
                     direction, and commitment to supporting foster parents and kinship caregivers.
@@ -150,7 +150,7 @@
                     initiative dedicated to creating meaningful connections through faith, culture, and community —
                     rooted in the belief that everyone belongs and every story matters.
                 </p>
-            </div>
+            </x-editable>
         </div>
     </div>
 </section>
@@ -159,26 +159,26 @@
     <div class="container">
         <div class="center" style="margin-bottom:2.6rem;">
             <span class="eyebrow">Our Team</span>
-            <h2 class="section-title">Supporting Every Day</h2>
+            <x-editable key="about-leadership.team.heading" page="about-leadership" type="text" tag="h2" class="section-title">Supporting Every Day</x-editable>
         </div>
         <div class="split" style="align-items:start;">
             <div class="reveal">
                 <div class="visual" style="min-height:440px;">
-                    <img src="/images/About/Paula-Upe-Jimoh-.jpg" alt="Paula Upe Jimoh">
+                    <x-editable-image key="about-leadership.paula.image" page="about-leadership" src="/images/About/Paula-Upe-Jimoh-.jpg" alt="Paula Upe Jimoh" />
                 </div>
                 <div class="team-card" style="margin-top:1.2rem;">
-                    <h3>Paula Upe Jimoh</h3>
-                    <span class="role">Social Media &amp; Administrative Consultant</span>
+                    <x-editable key="about-leadership.paula.name" page="about-leadership" type="text" tag="h3">Paula Upe Jimoh</x-editable>
+                    <x-editable key="about-leadership.paula.role" page="about-leadership" type="text" tag="span" class="role">Social Media &amp; Administrative Consultant</x-editable>
                 </div>
             </div>
-            <div class="reveal">
+            <x-editable key="about-leadership.paula.bio" page="about-leadership" type="text" tag="div" class="reveal">
                 <p style="color:var(--muted);">
                     As a consultant, Paula supports Hearts and Mind Foster Community through social media management,
                     content creation, community engagement, and administrative coordination — helping amplify our
                     mission by sharing meaningful stories and strengthening communication with caregivers,
                     volunteers, partners, and the broader community.
                 </p>
-            </div>
+            </x-editable>
         </div>
     </div>
 </section>
@@ -186,8 +186,8 @@
 <section class="section section-alt">
     <div class="container">
         <div class="cta-band reveal">
-            <h2>Together, We Are Building a Community Where Caregivers Thrive.</h2>
-            <p>Whether you are seeking support, looking to volunteer, interested in partnering with us, or simply want to learn more, we invite you to become part of the Hearts and Mind community.</p>
+            <x-editable key="about-leadership.cta.heading" page="about-leadership" type="text" tag="h2">Together, We Are Building a Community Where Caregivers Thrive.</x-editable>
+            <x-editable key="about-leadership.cta.body" page="about-leadership" type="text" tag="p">Whether you are seeking support, looking to volunteer, interested in partnering with us, or simply want to learn more, we invite you to become part of the Hearts and Mind community.</x-editable>
             <a href="{{ route('program', 'hearts-home-relief-support') }}" class="btn btn-light" style="margin-right:.6rem;">Our Programs</a>
             <a href="{{ route('give-help') }}" class="btn btn-gold">Get Involved</a>
         </div>

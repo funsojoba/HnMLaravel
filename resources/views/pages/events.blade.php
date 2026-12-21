@@ -4,20 +4,22 @@
 
 @section('content')
 
-<section class="page-hero" style="background: var(--grad-hero), url('/images/events-hero.jpg') center/cover no-repeat;">
+<x-editable-bg key="events.hero.image" page="events" src="/images/events-hero.jpg" class="page-hero">
     <div class="container">
         <span class="eyebrow" style="color:var(--gold-500);">What's Happening</span>
-        <h1>Upcoming Events</h1>
-        <p>Join us for our upcoming workshops, brunches, and support sessions designed specifically for foster parents and kinship caregivers.</p>
+        <x-editable key="events.hero.heading" page="events" type="text" tag="h1">Upcoming Events</x-editable>
+        <x-editable key="events.hero.intro" page="events" type="text" tag="p">Join us for our upcoming workshops, brunches, and support sessions designed specifically for foster parents and kinship caregivers.</x-editable>
     </div>
-</section>
+</x-editable-bg>
 
 <section class="section">
     <div class="container">
         <div class="center reveal" style="max-width:760px;margin-inline:auto;margin-bottom:3rem;">
-            <h2 class="section-title">Bringing Our Community Together.</h2>
-            <p class="section-lead" style="margin-inline:auto;">Our events create opportunities for caregivers, families, volunteers, professionals, and community members to learn, connect, celebrate, and grow together.</p>
-            <p class="section-lead" style="margin-inline:auto;margin-top:.8rem;">From wellness workshops to signature annual events, every gathering strengthens our community.</p>
+            <x-editable key="events.intro.heading" page="events" type="text" tag="h2" class="section-title">Bringing Our Community Together.</x-editable>
+            <x-editable key="events.intro.body" page="events" type="richtext" tag="div" class="prose">
+                <p class="section-lead" style="margin-inline:auto;">Our events create opportunities for caregivers, families, volunteers, professionals, and community members to learn, connect, celebrate, and grow together.</p>
+                <p class="section-lead" style="margin-inline:auto;margin-top:.8rem;">From wellness workshops to signature annual events, every gathering strengthens our community.</p>
+            </x-editable>
         </div>
 
         <div class="form-tabs">
