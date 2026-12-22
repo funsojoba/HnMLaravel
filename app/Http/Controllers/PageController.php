@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Event;
+use App\Models\ProgramImage;
+use App\Models\SponsorLogo;
+use App\Models\Testimonial;
 
 class PageController extends Controller
 {
@@ -15,7 +18,9 @@ class PageController extends Controller
             ->except(['caregiver-circle', 'hearts-brunch-series'])
             ->all();
 
-        return view('pages.home', ['programs' => $featuredPrograms]);
+        $testimonials = Testimonial::forPage('home')->get();
+
+        return view('pages.home', ['programs' => $featuredPrograms, 'testimonials' => $testimonials]);
     }
 
     public function programsIndex()
@@ -55,7 +60,7 @@ class PageController extends Controller
 
     public function giveHelp()
     {
-        return view('pages.give-help');
+        return view('pages.give-help', ['sponsors' => SponsorLogo::ordered()->get()]);
     }
 
     public function community()
@@ -65,7 +70,7 @@ class PageController extends Controller
 
     public function impact()
     {
-        return view('pages.impact');
+        return view('pages.impact', ['testimonials' => Testimonial::forPage('impact')->get()]);
     }
 
     public function chapters()
@@ -83,7 +88,7 @@ class PageController extends Controller
 
     public function volunteer()
     {
-        return view('pages.volunteer');
+        return view('pages.volunteer', ['testimonials' => Testimonial::forPage('volunteer')->get()]);
     }
 
     public function privacy()
@@ -97,7 +102,12 @@ class PageController extends Controller
 
         abort_unless(isset($programs[$slug]), 404);
 
-        return view('pages.program', ['program' => $programs[$slug], 'slug' => $slug]);
+        return view('pages.program', [
+            'program' => $programs[$slug],
+            'slug' => $slug,
+            'testimonials' => Testimonial::forPage("program:{$slug}")->get(),
+            'galleryImages' => ProgramImage::forProgram($slug)->get(),
+        ]);
     }
 
     public function eventsJson()
@@ -130,7 +140,6 @@ class PageController extends Controller
                 'title' => 'Home Management Program',
                 'tagline' => 'A Helping Hand When You Need It Most',
                 'hero_image' => '/images/Relief/relief-1.jpeg',
-                'images' => ['/images/Relief/relief-2.jpeg', '/images/Relief/relief-1.jpeg', '/images/Relief/relief-4.jpeg'],
                 'intro' => "You do not have to do this alone. Caregiving comes with unique challenges, and asking for support is a sign of strength. Hearts and Mind Foster Community is here to walk alongside foster parents and kinship caregivers by providing practical support, encouragement, education, and community connection. Some days, it's not the big things that feel overwhelming. It's the laundry that never ends, the dishes in the sink, the meals that still need to be prepared, and trying to keep up with everything while caring for the children in your home. Our Home Management program is here to help. Through the support of our trained volunteers, we provide practical, in-home assistance that gives foster parents and kinship caregivers a chance to catch their breath. Whether it's helping with laundry, light housekeeping, meal preparation, organizing your space, or running errands and decluttering, we're here to lighten the load so you can focus on what matters most. Sometimes, having someone show up to help for a few hours can make all the difference. At Hearts and Mind, we believe caring for caregivers is just as important as caring for children. You don't have to do it all alone. We're here to support you, one helping hand at a time.",
                 'sections' => [
                     ['heading' => 'What We Provide', 'list' => [
@@ -152,13 +161,6 @@ class PageController extends Controller
                     '“I didn\'t realize how much I needed help until they showed up. It gave me space to breathe again.”',
                     '“Having someone help with the basics made such a difference in how I showed up for my home.”',
                 ],
-                'testimonials' => [
-                    [
-                        'quote' => "You have no idea how grateful, thankful, appreciative I am… I don't have enough words!!!! They relieved my stress!!! Please extend my gratitude.",
-                        'name' => 'Judith',
-                        'role' => 'Foster Parent',
-                    ],
-                ],
                 'cta' => ['label' => 'Request Support', 'route' => 'home', 'anchor' => '#get-in-touch'],
             ],
 
@@ -166,7 +168,6 @@ class PageController extends Controller
                 'title' => 'Heart and Home Closet',
                 'tagline' => 'Helping Caregivers Welcome Children with Dignity',
                 'hero_image' => '/images/Relief/relief-2.jpeg',
-                'images' => ['/images/Relief/relief-4.jpeg', '/images/Relief/relief-1.jpeg'],
                 'intro' => "When children enter foster care or kinship care, they don't always arrive with the essentials they need. Caregivers are often faced with providing clothing, toiletries, bedding, school supplies, and comfort items at a moment's notice, sometimes before funding or agency resources become available. The Heart and Home Closet was created to bridge that gap. By providing practical essentials when they are needed most, we help reduce the stress of unexpected placements and ensure children feel welcomed, cared for, and supported from the very beginning.",
                 'sections' => [
                     ['heading' => 'Welcome Home Kits', 'text' => 'One of the first ways we support caregivers is through our Welcome Home Kits. Prepared for different age groups, these ready-to-go kits contain essential items that help children settle into their new environment with comfort and dignity while giving caregivers immediate peace of mind. Depending on availability, kits may include:', 'list' => [
@@ -210,7 +211,6 @@ class PageController extends Controller
                 'title' => 'Reflect & Renew Workshops',
                 'tagline' => 'Supporting you as a person, not just a caregiver.',
                 'hero_image' => '/images/Workshop/Workshop-1.jpg',
-                'images' => ['/images/Workshop/Workshop-2.jpg', '/images/Workshop/Workshop-3.jpg', '/images/Workshop/Workshop-4.jpg'],
                 'intro' => "As a caregiver, you pour so much of yourself into others, and it is easy to lose sight of your own needs, your own growth, and your own well-being. That is why our Reflect & Renew Workshops are one of our most impactful programs. Hosted monthly, these workshops are designed to give you intentional space to pause, reflect, and invest in yourself. Each session focuses on themes that matter most to you — parenting strategies, self-care and personal development, financial empowerment, and more. We listen to your feedback and shape every workshop to be practical, inspiring, and deeply responsive to your reality. Our community members often tell us how these workshops help them feel seen, supported, and re-energized. Reflect & Renew is about healing, growing, and remembering that your well-being as a foster or kinship caregiver matters too.",
                 'sections' => [
                     ['heading' => 'Workshop Themes', 'list' => [
@@ -222,13 +222,6 @@ class PageController extends Controller
                     ['heading' => 'How It Works', 'text' => 'Workshops are hosted monthly, shaped directly by caregiver feedback, and facilitated in a supportive group environment — practical, inspiring, and responsive to your reality.'],
                 ],
                 'quotes' => [],
-                'testimonials' => [
-                    [
-                        'quote' => 'These spaces gave me permission to pause, breathe, and reflect without pressure. What stood out most was the no judgment energy. I could show up exactly as I am and still feel supported. I left feeling lighter, more grounded, and encouraged to keep choosing myself too.',
-                        'name' => 'C. F.',
-                        'role' => 'Kinship Caregiver',
-                    ],
-                ],
                 'cta' => ['label' => 'Join the Next Workshop', 'route' => 'events'],
             ],
 
@@ -236,7 +229,6 @@ class PageController extends Controller
                 'title' => 'Coaching & Mentorship Program',
                 'tagline' => 'Guidance from people who understand.',
                 'hero_image' => '/images/Coaching/Coaching-and-Mentorship-1.jpg',
-                'images' => ['/images/Coaching/Coaching-and-Mentorship-2.jpg', '/images/Coaching/Coaching-and-Mentorship-3.jpg', '/images/Coaching/Coaching-and-Mentorship-4.jpg'],
                 'intro' => "Becoming or continuing as a foster or kinship caregiver is a journey filled with responsibilities, expectations, and challenges. You are asked to navigate relationships with children, their families, and government systems, all while managing your own household and well-being. It can feel overwhelming, especially if you are just starting out. Our Coaching & Mentorship Program is designed to walk alongside you — whether you are new to caregiving or already experienced. Through guided, step-by-step sessions, we help you understand the responsibilities of caregiving and the expectations from yourself, the children, their families, and the government agencies you may interact with. We tell you what to expect, and we mentor you through it, offering encouragement, clarity, and practical tools. You will gain confidence, insight, and a stronger sense of community as you navigate your caregiving journey.",
                 'sections' => [
                     ['heading' => 'What You Gain', 'list' => [
@@ -254,7 +246,6 @@ class PageController extends Controller
                 'title' => 'Hearts and Mind Support Group (Caregiver Circle)',
                 'tagline' => 'A support space for foster parents, kinship caregivers and families.',
                 'hero_image' => '/images/caregiver-circle-hero.jpg',
-                'images' => [],
                 'intro' => "The Hearts and Mind Caregiver Circle is a safe, welcoming space designed for connection, reflection, and support. Caregiving comes with deep responsibility and constant transitions, which can feel overwhelming. This program ensures caregivers have a place to pause, share, and be supported.",
                 'sections' => [
                     ['heading' => 'What This Space Offers', 'list' => [
@@ -279,7 +270,6 @@ class PageController extends Controller
                 'title' => 'Hearts & Brunch Series',
                 'tagline' => 'Connection, community, and care.',
                 'hero_image' => '/images/Brunch/Brunch-3.jpg',
-                'images' => ['/images/Brunch/Brunch-6.jpg', '/images/Brunch/Brunch-7.jpg', '/images/Brunch/Brunch-4.jpg'],
                 'intro' => "Caregiving is one of the most rewarding journeys, but it can also feel heavy and isolating. As a caregiver, you carry responsibilities that few truly understand, and sometimes what you need most is simply to sit down with others who truly get it. That is why we created the Hearts & Brunch Series: a monthly gathering where foster parents and kinship caregivers come together for a hearty meal and warm, relaxing conversation. The aim is to provide nourishment for your body and your soul. Around our brunch table, you will find laughter, shared stories, and the comfort of knowing you are not alone. You will meet others who face similar challenges, celebrate victories together, and discover encouragement in the simple act of connection. Our brunches give you space to pause, breathe, and connect with yourself first, then fellow caregivers. They remind you that community care is truly at the heart of what we do.",
                 'sections' => [
                     ['heading' => 'What to Expect', 'list' => [

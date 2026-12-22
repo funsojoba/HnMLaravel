@@ -93,7 +93,7 @@
     // Hidden file input used by both the toolbar image button and drag/paste.
     const fileInput = document.createElement('input');
     fileInput.type = 'file';
-    fileInput.accept = 'image/jpeg,image/png,image/webp,image/gif';
+    fileInput.accept = 'image/jpeg,image/png,image/webp';
     fileInput.style.display = 'none';
     document.body.appendChild(fileInput);
     fileInput.addEventListener('change', () => {

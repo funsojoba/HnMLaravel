@@ -123,31 +123,10 @@
             <span class="eyebrow">Current Sponsors / Partners Spotlight</span>
             <x-editable key="give-help.sponsors.heading" page="give-help" type="text" tag="h2" class="section-title">Thank you to our partners</x-editable>
         </div>
-        <div class="sponsors reveal">
-            @foreach ([
-                'dcare.jpg' => "D'Care Foundation",
-                'bigGirl.jpg' => 'Big Girl Interupted',
-                'oxfordCollege.jpg' => 'Oxford College',
-                'gas.jpg' => 'Gas Group',
-                'black_women.jpg' => 'The Black Women Collective',
-                'cop.jpg' => 'Dempsey Insurance & Financial Services',
-                'eyeni.jpg' => 'Eyeni',
-                'joseline.jpg' => 'Joseline Siles Makeup Artist',
-                'verse.jpg' => 'Verse Thread',
-                'zen.jpg' => 'ZenWellness Coaching',
-                'chef_pike.jpeg' => 'Chef Pike Catering',
-                'myrie.jpeg' => 'Myrie Beauty',
-                'paradeyes.jpeg' => 'Paradeyes Optical',
-                'primerica.png' => 'Primerica',
-                'soulReaction.jpg' => 'Soul Reaction',
-                'Goled-Photo.png' => "Gale D'Souza Photographic Touch",
-                'toronto-met-uni.jpg' => "Toronto Metropolitan University",
-            ] as $file => $sponsor)
-                <div class="sponsor-logo">
-                    <img src="/images/sponsors/{{ $file }}" alt="{{ $sponsor }} logo" loading="lazy">
-                </div>
-            @endforeach
-        </div>
+        @include('partials.sponsor-logos', [
+            'sponsors' => $sponsors,
+            'editable' => request()->boolean('edit') && session()->has('admin_id'),
+        ])
     </div>
 </section>
 

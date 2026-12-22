@@ -4,13 +4,14 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\BlogPost;
-use App\Services\CloudinaryUploader;
+use App\Services\MediaUploader;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use RuntimeException;
 
 class BlogPostController extends Controller
 {
-    public function __construct(private CloudinaryUploader $cloudinary)
+    public function __construct(private MediaUploader $media)
     {
     }
 
@@ -30,7 +31,12 @@ class BlogPostController extends Controller
     {
         $data = $this->validated($request);
         $data['slug'] = ($data['slug'] ?? null) ?: BlogPost::generateUniqueSlug($data['title']);
-        $data['cover_image'] = $this->storeCoverImage($request);
+
+        try {
+            $data['cover_image'] = $this->storeCoverImage($request);
+        } catch (RuntimeException $e) {
+            return back()->withErrors(['cover_image' => $e->getMessage()])->withInput();
+        }
 
         if ($data['is_published']) {
             $data['published_at'] = now();
@@ -54,9 +60,15 @@ class BlogPostController extends Controller
         if ($request->boolean('remove_cover_image')) {
             $this->deleteCoverImage($post->cover_image);
             $data['cover_image'] = null;
-        } elseif ($newImage = $this->storeCoverImage($request)) {
-            $this->deleteCoverImage($post->cover_image);
-            $data['cover_image'] = $newImage;
+        } else {
+            try {
+                if ($newImage = $this->storeCoverImage($request)) {
+                    $this->deleteCoverImage($post->cover_image);
+                    $data['cover_image'] = $newImage;
+                }
+            } catch (RuntimeException $e) {
+                return back()->withErrors(['cover_image' => $e->getMessage()])->withInput();
+            }
         }
 
         // Stamp published_at the first time a post goes live; leave it alone
@@ -83,17 +95,25 @@ class BlogPostController extends Controller
 
     /**
      * Upload a single image dropped/pasted into the rich text editor and
-     * hand its Cloudinary URL back as JSON for the editor to embed inline.
+     * hand its database-backed URL back as JSON for the editor to embed inline.
      */
     public function uploadImage(Request $request)
     {
         $request->validate([
-            'image' => 'required|image|mimes:jpg,jpeg,png,webp,gif|max:5120',
+            'image' => 'required|image|mimes:jpg,jpeg,png,webp|max:5120',
+        ], [
+            'image.mimes' => 'Only JPG, PNG and WEBP images are supported.',
+            'image.max' => 'Image must be smaller than 5MB.',
+            'image.uploaded' => 'Image must be smaller than 5MB.',
         ]);
 
-        $url = $this->cloudinary->upload($request->file('image'), 'blog-content');
+        try {
+            $media = $this->media->store($request->file('image'));
+        } catch (RuntimeException $e) {
+            return response()->json(['message' => $e->getMessage()], 422);
+        }
 
-        return response()->json(['url' => $url]);
+        return response()->json(['url' => $this->media->urlFor($media)]);
     }
 
     private function storeCoverImage(Request $request): ?string
@@ -102,13 +122,13 @@ class BlogPostController extends Controller
             return null;
         }
 
-        return $this->cloudinary->upload($request->file('cover_image'), 'blog-covers');
+        return $this->media->urlFor($this->media->store($request->file('cover_image')));
     }
 
     private function deleteCoverImage(?string $url): void
     {
         if ($url) {
-            rescue(fn () => $this->cloudinary->deleteByUrl($url), report: false);
+            rescue(fn () => $this->media->deleteByUrl($url), report: false);
         }
     }
 
@@ -124,6 +144,10 @@ class BlogPostController extends Controller
             'content' => 'required|string',
             'author_name' => 'nullable|string|max:255',
             'cover_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+        ], [
+            'cover_image.mimes' => 'Only JPG, PNG and WEBP images are supported.',
+            'cover_image.max' => 'Cover image must be smaller than 5MB.',
+            'cover_image.uploaded' => 'Cover image must be smaller than 5MB.',
         ]);
 
         unset($data['cover_image']);

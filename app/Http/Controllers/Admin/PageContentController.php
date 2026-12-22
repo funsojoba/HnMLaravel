@@ -4,12 +4,13 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\PageContent;
-use App\Services\CloudinaryUploader;
+use App\Services\MediaUploader;
 use Illuminate\Http\Request;
+use RuntimeException;
 
 class PageContentController extends Controller
 {
-    public function __construct(private CloudinaryUploader $cloudinary)
+    public function __construct(private MediaUploader $media)
     {
     }
 
@@ -33,16 +34,26 @@ class PageContentController extends Controller
             'key' => 'required|string|max:255',
             'page' => 'required|string|max:255',
             'image' => 'required|image|mimes:jpg,jpeg,png,webp|max:5120',
+        ], [
+            'image.mimes' => 'Only JPG, PNG and WEBP images are supported.',
+            'image.max' => 'Image must be smaller than 5MB.',
+            'image.uploaded' => 'Image must be smaller than 5MB.',
         ]);
 
         $old = PageContent::valueFor($data['key']);
 
-        $url = $this->cloudinary->upload($request->file('image'), 'page-content');
+        try {
+            $media = $this->media->store($request->file('image'));
+        } catch (RuntimeException $e) {
+            return response()->json(['message' => $e->getMessage()], 422);
+        }
+
+        $url = $this->media->urlFor($media);
 
         PageContent::store($data['key'], $data['page'], 'image', $url);
 
         if ($old) {
-            rescue(fn () => $this->cloudinary->deleteByUrl($old), report: false);
+            rescue(fn () => $this->media->deleteByUrl($old), report: false);
         }
 
         return response()->json(['url' => $url]);

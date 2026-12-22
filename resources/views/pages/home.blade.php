@@ -108,28 +108,28 @@
         </div>
         <div class="stats">
             <div class="stat reveal">
-                <div class="num">12</div>
-                <div class="label">Impactful workshops and events hosted, including the Reflect &amp; Renew Workshop Series, Hearts &amp; Brunch Series, and the first edition of our Building You event.</div>
+                <x-editable key="home.impact.stat1.num" page="home" type="text" tag="div" class="num">12</x-editable>
+                <x-editable key="home.impact.stat1.label" page="home" type="text" tag="div" class="label">Impactful workshops and events hosted, including the Reflect &amp; Renew Workshop Series, Hearts &amp; Brunch Series, and the first edition of our Building You event.</x-editable>
             </div>
             <div class="stat reveal">
-                <div class="num">250+</div>
-                <div class="label">Caregivers and community members joined us, showing the growing need for spaces of caregiver support.</div>
+                <x-editable key="home.impact.stat2.num" page="home" type="text" tag="div" class="num">250+</x-editable>
+                <x-editable key="home.impact.stat2.label" page="home" type="text" tag="div" class="label">Caregivers and community members joined us, showing the growing need for spaces of caregiver support.</x-editable>
             </div>
             <div class="stat reveal">
-                <div class="num">3</div>
-                <div class="label">Countries reached beyond Canada — the United States, Jamaica, and Nigeria — through our online programming.</div>
+                <x-editable key="home.impact.stat3.num" page="home" type="text" tag="div" class="num">3</x-editable>
+                <x-editable key="home.impact.stat3.label" page="home" type="text" tag="div" class="label">Countries reached beyond Canada — the United States, Jamaica, and Nigeria — through our online programming.</x-editable>
             </div>
             <div class="stat reveal">
-                <div class="num">15+</div>
-                <div class="label">Partnerships formed with organizations, guest speakers, and community groups.</div>
+                <x-editable key="home.impact.stat4.num" page="home" type="text" tag="div" class="num">15+</x-editable>
+                <x-editable key="home.impact.stat4.label" page="home" type="text" tag="div" class="label">Partnerships formed with organizations, guest speakers, and community groups.</x-editable>
             </div>
             <div class="stat reveal">
-                <div class="num">25+</div>
-                <div class="label">Volunteers and placement students supported our programs and relief packages.</div>
+                <x-editable key="home.impact.stat5.num" page="home" type="text" tag="div" class="num">25+</x-editable>
+                <x-editable key="home.impact.stat5.label" page="home" type="text" tag="div" class="label">Volunteers and placement students supported our programs and relief packages.</x-editable>
             </div>
             <div class="stat reveal">
-                <div class="num">8,000+</div>
-                <div class="label">Volunteer service hours contributed in support of caregivers, families, and community programs.</div>
+                <x-editable key="home.impact.stat6.num" page="home" type="text" tag="div" class="num">8,000+</x-editable>
+                <x-editable key="home.impact.stat6.label" page="home" type="text" tag="div" class="label">Volunteer service hours contributed in support of caregivers, families, and community programs.</x-editable>
             </div>
         </div>
         <div class="center" style="margin-top:2.4rem;">
@@ -149,8 +149,8 @@
         <div class="grid grid-3">
             @foreach ($programs as $slug => $program)
                 <a href="{{ route('program', $slug) }}" class="card reveal" style="display:block;">
-                    <h3>{{ $program['title'] }}</h3>
-                    <p>{{ $program['tagline'] }}</p>
+                    <x-editable key="home.programs.card.{{ $slug }}.title" page="home" type="text" tag="h3">{{ $program['title'] }}</x-editable>
+                    <x-editable key="home.programs.card.{{ $slug }}.tagline" page="home" type="text" tag="p">{{ $program['tagline'] }}</x-editable>
                     <span class="card-link">Learn more →</span>
                 </a>
             @endforeach
@@ -164,13 +164,12 @@
 {{-- ============ FEATURED TESTIMONIAL ============ --}}
 <section class="section">
     <div class="container">
-        @include('partials.testimonials', ['columns' => 1, 'testimonials' => [
-            [
-                'quote' => 'Hearts and Mind is God\'s gift to foster parents.',
-                'name' => 'June James',
-                'role' => 'Foster Parent',
-            ],
-        ]])
+        @include('partials.testimonials', [
+            'columns' => 1,
+            'testimonials' => $testimonials,
+            'editable' => request()->boolean('edit') && session()->has('admin_id'),
+            'page' => 'home',
+        ])
     </div>
 </section>
 

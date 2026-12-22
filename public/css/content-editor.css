@@ -90,6 +90,27 @@
     resize: vertical;
 }
 
+.content-editor-panel label {
+    display: block;
+    font-size: .82rem;
+    font-weight: 700;
+    color: #555;
+    margin: .9rem 0 .3rem;
+}
+
+.content-editor-panel label:first-child {
+    margin-top: 0;
+}
+
+.content-editor-panel input[type="text"],
+.content-editor-panel select {
+    width: 100%;
+    font: inherit;
+    padding: .55rem .6rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
 .content-editor-panel .ql-container {
     min-height: 200px;
 }

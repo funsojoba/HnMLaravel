@@ -4,63 +4,73 @@
 
 @section('content')
 
-<section class="page-hero" style="background: var(--grad-hero), url('{{ $program['hero_image'] }}') center/cover no-repeat;">
+@php
+    $isEditing = request()->boolean('edit') && session()->has('admin_id');
+@endphp
+
+<x-editable-bg key="program.{{ $slug }}.hero.image" page="program:{{ $slug }}" src="{{ $program['hero_image'] }}" class="page-hero">
     <div class="container">
-        <h1>{{ $program['title'] }}</h1>
-        <p>{{ $program['tagline'] }}</p>
+        <x-editable key="program.{{ $slug }}.title" page="program:{{ $slug }}" type="text" tag="h1">{{ $program['title'] }}</x-editable>
+        <x-editable key="program.{{ $slug }}.tagline" page="program:{{ $slug }}" type="text" tag="p">{{ $program['tagline'] }}</x-editable>
     </div>
-</section>
+</x-editable-bg>
 
 <section class="section">
     <div class="container" style="max-width:840px;">
-        <p class="reveal" style="font-size:1.08rem;color:var(--muted);">{{ $program['intro'] }}</p>
+        <x-editable key="program.{{ $slug }}.intro" page="program:{{ $slug }}" type="text" tag="p" class="reveal" style="font-size:1.08rem;color:var(--muted);">{{ $program['intro'] }}</x-editable>
     </div>
 </section>
 
 <section class="section section-alt">
     <div class="container">
         <div class="grid grid-2">
-            @foreach ($program['sections'] as $sec)
+            @foreach ($program['sections'] as $i => $sec)
                 <div class="card reveal">
-                    <h3>{{ $sec['heading'] }}</h3>
-                    @if (isset($sec['text']))
-                        <p style="margin-top:.6rem;">{{ $sec['text'] }}</p>
-                    @endif
-                    @if (isset($sec['list']))
-                        <ul style="margin-top:.8rem;display:grid;gap:.55rem;list-style:none;">
-                            @foreach ($sec['list'] as $item)
-                                <li style="display:flex;gap:.6rem;color:var(--muted);"><span style="color:var(--purple-600);font-weight:800;">✓</span> {{ $item }}</li>
-                            @endforeach
-                        </ul>
-                    @endif
+                    <x-editable key="program.{{ $slug }}.section{{ $i }}.heading" page="program:{{ $slug }}" type="text" tag="h3">{{ $sec['heading'] }}</x-editable>
+                    <x-editable key="program.{{ $slug }}.section{{ $i }}.body" page="program:{{ $slug }}" type="richtext" tag="div" style="margin-top:.6rem;">
+                        @if (isset($sec['text']))
+                            <p>{{ $sec['text'] }}</p>
+                        @endif
+                        @if (isset($sec['list']))
+                            <ul style="margin-top:.8rem;display:grid;gap:.55rem;list-style:none;padding-left:0;">
+                                @foreach ($sec['list'] as $item)
+                                    <li style="display:flex;gap:.6rem;color:var(--muted);"><span style="color:var(--purple-600);font-weight:800;">✓</span> {{ $item }}</li>
+                                @endforeach
+                            </ul>
+                        @endif
+                    </x-editable>
                 </div>
             @endforeach
         </div>
     </div>
 </section>
 
-@if (count($program['images']))
+@if ($galleryImages->isNotEmpty() || $isEditing)
 <section class="section section-alt">
     <div class="container">
-        <div class="grid grid-3">
-            @foreach ($program['images'] as $img)
-                <div class="gallery-photo reveal">
-                    <img src="{{ $img }}" alt="{{ $program['title'] }} in action">
-                </div>
-            @endforeach
-        </div>
+        @include('partials.program-gallery', [
+            'images' => $galleryImages,
+            'program' => $slug,
+            'title' => $program['title'],
+            'editable' => $isEditing,
+        ])
     </div>
 </section>
 @endif
 
-@if (! empty($program['testimonials']))
+@if ($testimonials->isNotEmpty() || $isEditing)
 <section class="section">
     <div class="container">
         <div class="center" style="margin-bottom:2.6rem;">
             <span class="eyebrow">Caregiver Voices</span>
             <h2 class="section-title">Real stories from {{ $program['title'] }}</h2>
         </div>
-        @include('partials.testimonials', ['testimonials' => $program['testimonials'], 'columns' => count($program['testimonials']) === 1 ? 1 : min(count($program['testimonials']), 3)])
+        @include('partials.testimonials', [
+            'testimonials' => $testimonials,
+            'editable' => $isEditing,
+            'page' => "program:{$slug}",
+            'columns' => $testimonials->count() <= 1 ? 1 : min($testimonials->count(), 3),
+        ])
     </div>
 </section>
 @elseif (count($program['quotes']))
@@ -82,8 +92,8 @@
 <section class="section">
     <div class="container">
         <div class="cta-band reveal">
-            <h2>{{ $program['tagline'] }}</h2>
-            <p>We're here for you — reach out and our team will follow up as soon as possible.</p>
+            <x-editable key="program.{{ $slug }}.cta.heading" page="program:{{ $slug }}" type="text" tag="h2">{{ $program['tagline'] }}</x-editable>
+            <x-editable key="program.{{ $slug }}.cta.body" page="program:{{ $slug }}" type="text" tag="p">We're here for you — reach out and our team will follow up as soon as possible.</x-editable>
             @if (isset($program['cta']['url']))
                 <a href="{{ $program['cta']['url'] }}" target="_blank" rel="noopener" class="btn btn-gold">{{ $program['cta']['label'] }}</a>
             @else

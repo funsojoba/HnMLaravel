@@ -92,26 +92,11 @@
             </x-editable>
         </div>
 
-        @include('partials.testimonials', ['testimonials' => [
-            [
-                'quote' => 'I left feeling lighter, more grounded, and encouraged to keep choosing myself too.',
-                'name' => 'C. F.',
-                'role' => 'Kinship Caregiver',
-                'rating' => 5,
-            ],
-            [
-                'quote' => "They relieved my stress!!! I don't have enough words.",
-                'name' => 'Judith',
-                'role' => 'Foster Parent',
-                'rating' => 5,
-            ],
-            [
-                'quote' => "Hearts and Mind is God's gift to foster parents.",
-                'name' => 'June James',
-                'role' => 'Foster Parent',
-                'rating' => 5,
-            ],
-        ]])
+        @include('partials.testimonials', [
+            'testimonials' => $testimonials,
+            'editable' => request()->boolean('edit') && session()->has('admin_id'),
+            'page' => 'impact',
+        ])
     </div>
 </section>
 

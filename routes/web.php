@@ -5,9 +5,13 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\BlogPostController;
 use App\Http\Controllers\Admin\EventController;
 use App\Http\Controllers\Admin\PageContentController;
+use App\Http\Controllers\Admin\ProgramImageController;
+use App\Http\Controllers\Admin\SponsorLogoController;
+use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\DonationController;
 use App\Http\Controllers\FormController;
+use App\Http\Controllers\MediaController;
 use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Route;
 
@@ -35,6 +39,9 @@ Route::get('/blog/{post:slug}', [BlogController::class, 'show'])->name('blog.sho
 
 // Calendar feed used by the homepage + events page
 Route::get('/api/events', [PageController::class, 'eventsJson'])->name('events.json');
+
+// ---------- Database-backed media (blog + page editor images) ----------
+Route::get('/media/{media}', [MediaController::class, 'show'])->name('media.show');
 
 // ---------- Donations (Stripe) ----------
 Route::get('/donate', [DonationController::class, 'index'])->name('donate');
@@ -68,6 +75,16 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::patch('/content', [PageContentController::class, 'update'])->name('content.update');
         Route::post('/content/image', [PageContentController::class, 'uploadImage'])->name('content.image');
+
+        Route::post('/testimonials', [TestimonialController::class, 'store'])->name('testimonials.store');
+        Route::put('/testimonials/{testimonial}', [TestimonialController::class, 'update'])->name('testimonials.update');
+        Route::delete('/testimonials/{testimonial}', [TestimonialController::class, 'destroy'])->name('testimonials.destroy');
+
+        Route::post('/sponsors', [SponsorLogoController::class, 'store'])->name('sponsors.store');
+        Route::delete('/sponsors/{sponsorLogo}', [SponsorLogoController::class, 'destroy'])->name('sponsors.destroy');
+
+        Route::post('/program-images', [ProgramImageController::class, 'store'])->name('program-images.store');
+        Route::delete('/program-images/{programImage}', [ProgramImageController::class, 'destroy'])->name('program-images.destroy');
 
         Route::get('/blog', [BlogPostController::class, 'index'])->name('blog.index');
         Route::get('/blog/create', [BlogPostController::class, 'create'])->name('blog.create');
